@@ -1,0 +1,980 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{xurl}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=green!45!black,urlcolor=blue!60!black]{hyperref}
+\usepackage{microtype}
+\usepackage{enumitem}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\FP}{\mathbb{F}P^{N-1}}
+\newcommand{\RP}{\mathbb{R}P^{N-1}}
+\newcommand{\CP}{\mathbb{C}P^{N-1}}
+\newcommand{\HP}{\mathbb{H}P^{N-1}}
+\newcommand{\LRO}{\mathrm{LRO}}
+\newcommand{\FSS}{\mathrm{FSS}}
+\newcommand{\SRP}{\mathrm{SRP}}
+\newcommand{\Dob}{\mathrm{Dob}}
+
+\title{\bfseries Spectral Reflection-Positivity Trace-Ratio Bounds, Exact Kummer--Tur\'an Decomposition, and Breaking the $\Theta(N^2)$ Fr\"ohlich--Simon--Spencer Barrier to Linear $O(\alpha N)$ Scaling for Projective Spin Models $\mathbb{F}P^{N-1}$}
+
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+
+\date{December 10, 2026\\[4pt]
+\small AIRR Record: \texttt{ARR-2026-7QXF52VMVG9TN8XC} \quad|\quad Code: \href{https://github.com/lluiseriksson/projective-spectral-rp-ir-bounds}{\texttt{github.com/lluiseriksson/projective-spectral-rp-ir-bounds}}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For forty-four years, the sharpest universal rigorous upper bound on the inverse ordering temperature $\beta_c^{\LRO}(\FP,\Z^d)$ of continuous-symmetry projective spin models---including real nematic liquid crystals $\RP$ (the Lebwohl--Lasher model at $N=3$), complex gauge-invariant $\CP$ sigma models, and quaternionic $\HP$ models on hypercubic lattices $\Z^d$ ($d\ge 3$)---has been the matrix-order-parameter Fr\"ohlich--Simon--Spencer (1976) / Angelescu--Zagrebnov (1982) infrared bound $\beta_c^{\FSS}(\FP,\Z^d) = \frac{1}{2}N(\alpha N+1)I_d = \Theta(\alpha N^2)$, where $\alpha := \frac{1}{2}\dim_{\R}\F \in \{\frac{1}{2},1,2\}$ and $I_d$ is the $d$-dimensional Watson integral. Because linear Gaussian domination perturbs all $D=(N-1)(\alpha N+1)=\Theta(\alpha N^2)$ ambient traceless-matrix directions rather than the $\dim_{\R}(\FP)=2\alpha(N-1)$ intrinsic manifold directions, it overestimates the true $\Theta(\alpha N)$ ordering threshold by an entire factor of $N$.
+
+We resolve this barrier by combining Hilbert-space commutator-rotation infrared bounds with a new \emph{Spectral Reflection-Positivity Trace-Ratio Inequality} (Theorem~\ref{thm:srp}) valid for every compact multiplicity-free Gelfand pair $\Omega=G/H$. On any even periodic torus $\Lambda_L=(\Z/L\Z)^d$, bond-bisecting reflection positivity across the cut hyperplane of an edge $e_0=(0,e_1)$ forces the exterior two-site marginal operator $\Psi_{\Lambda_L\setminus\{e_0\}}$ to be $G$-invariant and positive semidefinite ($\psi_m\ge 0$). Consequently, the Gibbs expectation of the commutator-rotation kernel is an exact convex combination of its spherical-harmonic spectral multipliers $\Lambda_m(\beta)$:
+\[
+  \E_{\Lambda_L,\beta}\!\big[C_Q(u_0,u_{e_1};\beta)\big]
+  = \frac{\Tr\big(\Psi\,(C_Q\cdot K)\big)}{\Tr(\Psi K)}
+  = \frac{\sum_{m=0}^\infty d_m\psi_m c_m(\beta)\Lambda_m(\beta)}{\sum_{m=0}^\infty d_m\psi_m c_m(\beta)}
+  \le \sup_{m\ge 0}\Lambda_m(\beta),
+\]
+eliminating alternating-sign physical-space cancellations completely. Specializing to $\FP$ with edge kernel $K(u,v)=\exp(\beta|\langle u,v\rangle|^2)$ yields exact confluent hypergeometric eigenvalues $c_m^{(\alpha)}(\beta) = \beta^m\frac{(\alpha)_m}{(\alpha N)_{2m}}\,{}_1F_1(m+\alpha;2m+\alpha N;\beta)$ governed by a strictly positive three-term identity $p_m(r_m^{-1}-1)+q_m(1-r_{m+1})=(\alpha N+2m-1)/\beta$ for $r_m:=c_m/c_{m-1}\in(0,1)$ (Theorem~\ref{thm:kummer}). The spectral multiplier $\Lambda_m(\beta)=G_m(r_{m+1}^{-1}-r_{m+1})-A_m(r_m^{-1}-r_m)$ decays from $\Lambda_0(\beta)=(1-\frac{1}{N})(r_1^{-1}-r_1)$ to the exact intrinsic-dimension Goldstone limit $\lim_{m\to\infty}\Lambda_m(\beta)=\frac{2\alpha(N-1)}{\beta}=\frac{\dim_{\R}(\FP)}{\beta}$, admits a strictly decreasing closed-form tail upper bound $U_{\mathrm{mon}}(m)$, and strictly breaks FSS already at order $O(d^{-2})$ for every $N\ge 3$ by $\frac{N(N-2)(\alpha N+1)^2}{4(\alpha N+2)d^2}$.
+
+From this spectral structure we prove two main scaling theorems (Theorem~\ref{thm:linearN}): (i) an explicit, non-asymptotic linear-in-$N$ upper bound $\beta_c^{\LRO}(\FP,\Z^d) \le 4\alpha N$ for all $d\ge 3$, $N\ge 3$, and $\F\in\{\R,\C,\HH\}$, breaking the $\Theta(\alpha N^2)$ FSS bound by a full factor of $N$; and (ii) via Euler-integral integration-by-parts and a 1D Brascamp--Lieb variance sandwich uniform on compact intervals $[\tilde{\beta}_0,4]$, the exact division-algebra-universal large-$N$ Spectral-RP constant
+\[
+  \limsup_{N\to\infty}\frac{\beta_c^{\LRO}(\FP,\Z^d)}{\alpha N}
+  \le \gamma_{\SRP}(d)
+  := \frac{1+\sqrt{1+I_d^2}}{1-I_d+\sqrt{1+I_d^2}},
+\]
+evaluating to $\gamma_{\SRP}(3)=1.312975\dots$ and $\gamma_{\SRP}(4)=1.178388\dots$. Using an AST-audited, stdlib-only zero-float exact-$\Q$ verifier ($4.86\,$s total) and $12$ standalone pure-\texttt{Init} Lean~4.36.0 theorems, we certify $24$ exact rational upper bounds across $d\in\{3,4,5\}$, $\F\in\{\R,\C,\HH\}$, and $N\in\{3,\dots,40\}$ over the entire infinite half-line $[\beta_{\mathrm{cert}},\infty)$ (using exact monotonicity $\frac{d}{d\beta}r_m(\beta)>0$ to cover $[\beta_{\mathrm{cert}},\min(\beta_c^{\FSS},4\alpha N)]$ in exact rational interval arithmetic), paired with exact Dobrushin uniqueness lower bounds (Theorem~\ref{thm:cert}). Highlights include 3D Lebwohl--Lasher ($\R P^2$) $\beta_c^{\LRO}<4041/2500=1.6164$ ($T_c^*>0.9279$ vs.\ FSS $0.7914$ and Monte Carlo $1.1225$, closing $49.9\%$ of the 44-year Angelescu--Zagrebnov $\beta_c$ gap and $41.3\%$ in $T_c^*$), 3D $\R P^{39}$ $\beta_c^{\LRO}<27.749$ ($7.65\times$ sharper than FSS $212.294$), and 3D $\C P^{39}$ $\beta_c^{\LRO}<51.930$ ($7.98\times$ sharper than FSS $414.479$). All proofs are self-contained and rely exclusively on peer-reviewed foundations.
+\end{abstract}
+
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+\subsection{The $\Theta(N^2)$ Ambient-Dimension Barrier in Projective Spin Models}
+Let $\F\in\{\R,\C,\HH\}$ be one of the three associative real division algebras with real dimension $\kappa:=\dim_{\R}\F\in\{1,2,4\}$ and half-dimension parameter
+\begin{equation}
+  \alpha := \frac{\kappa}{2} \in \left\{\tfrac{1}{2},\,1,\,2\right\}.
+\end{equation}
+For $N\ge 2$, let $S(\F^N)=\{u\in\F^N:\|u\|=1\}$ be the unit sphere equipped with normalized Haar measure $\rho$, and let $\FP := S(\F^N)/S(\F^1)$ be the compact rank-one projective symmetric space of real dimension
+\begin{equation}
+  \dim_{\R}(\FP) = \kappa(N-1) = 2\alpha(N-1).
+\end{equation}
+On the $d$-dimensional periodic hypercubic torus $\Lambda_L = (\Z/L\Z)^d$ ($L\ge 4$ even, $d\ge 3$) with nearest-neighbor edge set $E(\Lambda_L)$, the ferromagnetic projective spin model at inverse temperature $\beta>0$ is defined by the Gibbs probability measure
+\begin{equation}
+  \label{eq:gibbs}
+  d\mu_{\Lambda_L,\beta}(u)
+  = \frac{1}{Z_{\Lambda_L}(\beta)} \prod_{\{x,y\}\in E(\Lambda_L)} K_\beta(u_x,u_y)\,\prod_{x\in\Lambda_L} d\rho(u_x),
+  \qquad
+  K_\beta(u,v) := \exp\!\big(\beta\,|\langle u,v\rangle|^2\big),
+\end{equation}
+where $t(u,v):=|\langle u,v\rangle|^2\in[0,1]$ is the projective overlap invariant under $u\mapsto u\zeta$ ($\zeta\in S(\F^1)$). This single family unifies three cornerstone models of mathematical physics:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item $\RP$ ($\alpha=\frac{1}{2}$): nematic liquid crystals with head-tail symmetry $u\equiv -u$, whose $N=3$ case on $\Z^3$ is the classical \textbf{Lebwohl--Lasher model}~\cite{LebwohlLasher1972,FabbriZannoni1986,PriezjevPelcovits2001} (with $H_{\mathrm{LL}}=-\epsilon\sum P_2(u_x\cdot u_y)$ corresponding to $\beta=\frac{3}{2T^*}$);
+  \item $\CP$ ($\alpha=1$): gauge-invariant complex projective nonlinear sigma models and $SU(N)$ quantum-magnet / $\theta$-vacuum lattice models (at $N=2$, $\C P^1\cong S^2$ recovers the classical Heisenberg $O(3)$ model at $\beta_{O(3)}=\beta/2$);
+  \item $\HP$ ($\alpha=2$): quaternionic projective sigma models (at $N=2$, $\HH P^1\cong S^4$ recovers $O(5)$ at $\beta_{O(5)}=\beta/2$).
+\end{itemize}
+
+The canonical traceless Hermitian/symmetric quadrupole order parameter is the matrix field
+\begin{equation}
+  Q(u) := u u^* - \frac{1}{N} I_N, \qquad \Tr_{\R}(Q(u)Q(v)) := \operatorname{Re}\Tr(Q(u)Q(v)) = |\langle u,v\rangle|^2 - \frac{1}{N},
+\end{equation}
+taking values in the real vector space $\mathcal{V}_{\F,N}$ of traceless self-adjoint $N\times N$ matrices over $\F$, which has real dimension
+\begin{equation}
+  \label{eq:ambient_dim}
+  D_{\alpha,N} := \dim_{\R}\mathcal{V}_{\F,N} = (N-1)(\alpha N + 1),
+\end{equation}
+and constant norm $\|Q(u)\|_F^2 = 1-\frac{1}{N}$. Long-range orientational order (spontaneous breaking of $O(N)/U(N)/Sp(N)$ symmetry) is detected by the Edwards--Anderson / thermodynamic quadrupole condensate
+\begin{align}
+  m_Q^2(\beta) &:= \limsup_{L\to\infty}\frac{1}{|\Lambda_L|^2}\sum_{x,y\in\Lambda_L}\E_{\Lambda_L,\beta}\!\big[\operatorname{Re}\Tr(Q(u_x)Q(u_y))\big], \\
+  \beta_c^{\LRO}(\FP,\Z^d) &:= \inf\big\{\beta>0 : m_Q^2(\beta')>0\;\forall\,\beta'>\beta\big\}.
+\end{align}
+
+In 1976, Fr\"ohlich, Simon, and Spencer (FSS)~\cite{FSS1976} introduced reflection-positivity Gaussian domination for continuous-spin models, and in 1982 Angelescu and Zagrebnov~\cite{AngelescuZagrebnov1982} applied it to the matrix order parameter $Q(u)$ on $\RP$ to establish orientational long-range order in $d\ge 3$. Writing $K_\beta(u,v) = e^{\beta(1-1/N)}\exp(-\frac{\beta}{2}\|Q(u)-Q(v)\|_F^2)$ and applying linear shifts in an orthonormal basis $\{Q_\gamma\}_{\gamma=1}^{D_{\alpha,N}}$ of $\mathcal{V}_{\F,N}$ gives $\lambda(k)\sum_{\gamma=1}^{D_{\alpha,N}}\widehat{G}_\gamma(k) \le D_{\alpha,N}/\beta$ for all $k\neq 0$, where $\lambda(k):=2\sum_{j=1}^d(1-\cos k_j)$. Integrating over the Brillouin zone against $1/\lambda(k)$ with the $d$-dimensional Watson integral $I_d := \int_{[-\pi,\pi]^d}\frac{dk}{(2\pi)^d}\frac{2}{\lambda(k)} = \int_0^\infty (e^{-t}I_0(t))^d\,dt$ yields the classical FSS / Angelescu--Zagrebnov bound
+\begin{align}
+  \label{eq:fss_bound}
+  1 - \frac{1}{N} &\le m_Q^2(\beta) + \frac{D_{\alpha,N}}{2\beta} I_d \nonumber\\
+  \Longrightarrow\quad
+  \beta_c^{\LRO}(\FP,\Z^d) &\le \beta_c^{\FSS}(\FP,\Z^d) := \frac{N(\alpha N + 1)}{2}\,I_d = \Theta(\alpha N^2).
+\end{align}
+For the 3D Lebwohl--Lasher model ($\R P^2$, $N=3$, $\alpha=\frac{1}{2}$, $I_3=0.5054620197\dots$), \eqref{eq:fss_bound} yields $\beta_c^{\FSS}=\frac{15}{4}I_3\approx 1.8955$ ($T_c^{\FSS}\approx 0.7914$), far from the high-precision Monte Carlo threshold $\beta_c^{\mathrm{MC}}\approx 1.3363$ ($T_c^*=1.1225\pm 0.0001$~\cite{PriezjevPelcovits2001}). Worse still, as $N\to\infty$ at fixed $d\ge 3$, mean-field free-energy analysis and large-$N$ expansions~\cite{KunzZumbach1992,CaraccioloPelissetto1994} show that the true ordering threshold scales \emph{linearly} in $N$, namely $\beta_c(\FP,\Z^d)=\Theta(\alpha N/d)$, whereas \eqref{eq:fss_bound} grows \emph{quadratically} as $\Theta(\alpha N^2)$ because linear Gaussian domination pays for all $D_{\alpha,N}=\Theta(\alpha N^2)$ ambient matrix directions instead of the $\dim_{\R}(\FP)=2\alpha(N-1)$ intrinsic tangent directions. While Biskup and Chayes~\cite{BiskupChayes2003} established discontinuous first-order phase transitions in $\RP$ ($N\ge 3$) in sufficiently high dimensions $d\gg 1$ via mean-field chessboard bounds, for fixed physical dimensions $d=3,4,5$ no rigorous infrared bound has broken the $\Theta(\alpha N^2)$ FSS / Angelescu--Zagrebnov barrier since 1982.
+
+\subsection{Summary of Main Theorems}
+In our recent work on continuous $O(N)$ spin models~\cite{Eriksson2026ON} (building on Qiu's planar-rotation mechanism for 3D Ising~\cite{Qiu2026} and our simplex-rotation bound for Potts models~\cite{Eriksson2026Potts}), we introduced the \emph{Hilbert-space commutator-rotation infrared bound} via finite-rank skew-adjoint generators $B_M=\Pi_M K^{-1/2}[M_f,K]K^{-1/2}\Pi_M$ on $L^2(\Omega,\rho)$. In physical space, however, applying that bound to projective spaces $\FP$ faces an immediate obstruction at large $N$: at orthogonal directors $t=0$, the spherical-harmonic expansion of $C_{\FP}(0;\beta)$ alternates in sign with individual terms of size $e^{+\Omega(\beta)}$, obstructing naive pointwise bounding.
+
+Our first theorem bypasses physical-space alternation completely by uncovering a structural positivity property of the \emph{exterior two-site marginal} on the periodic torus.
+
+\begin{theorem}[Spectral Reflection-Positivity Trace-Ratio Inequality]
+\label{thm:srp}
+Let $(\Omega,\rho)$ be a compact homogeneous space $\Omega=G/H$ forming a multiplicity-free Gelfand pair, with Peter--Weyl orthogonal decomposition $L^2(\Omega,\rho)=\bigoplus_{m=0}^\infty \mathcal{H}_m$ ($\dim\mathcal{H}_m=d_m$, zonal spherical functions $R_m$ normalized by $R_m(u,u)=1$). Let $K(u,v)=\sum_{m=0}^\infty d_m c_m R_m(u,v)$ be a continuous, real-valued, pointwise strictly positive ($K(u,v)>0$), symmetric, $G$-invariant trace-class kernel with all eigenvalues $c_m>0$, and let $\{Q_\gamma\}_{\gamma=1}^D \subset L^\infty(\Omega,\R)$ be a real $G$-equivariant observable family such that $\sum_{\gamma=1}^D Q_\gamma(u)Q_\gamma(v)=q(u,v)$ is $G$-invariant and the commutator-rotation kernel
+\begin{equation}
+  \label{eq:CQ_def}
+  C_Q(u,v) := \sum_{\gamma=1}^D \left(\frac{(K M_{Q_\gamma} K^{-1} M_{Q_\gamma} K)(u,v)}{K(u,v)} - Q_\gamma(u)Q_\gamma(v)\right)
+\end{equation}
+satisfies $(C_Q\cdot K)|_{\mathcal{H}_m} = c_m\Lambda_m I_{\mathcal{H}_m}$ with $\sum_{m=0}^\infty d_m c_m |\Lambda_m|<\infty$. Then on every even periodic torus $\Lambda_L=(\Z/L\Z)^d$ ($L\ge 4$ even, $d\ge 3$):
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item The exterior two-site marginal operator $\Psi_{\Lambda_L\setminus\{e_0\}}(u_0,u_{e_1}) := \int \prod_{e\neq e_0} K(u_e,v_e)\prod_{x\neq 0,e_1} d\rho(u_x)$ across $e_0=(0,e_1)$ is $G$-invariant, trace-class, and \textbf{positive semidefinite}: its eigenvalues satisfy $\psi_m\ge 0$ for every $m\ge 0$, with $\sum_{m=0}^\infty d_m\psi_m c_m = Z_{\Lambda_L} > 0$.
+  \item Consequently, the Gibbs expectation of $C_Q(u_0,u_{e_1})$ is an exact convex combination of $\{\Lambda_m\}_{m\ge 0}$,
+  \begin{equation}
+    \label{eq:trace_ratio}
+    \E_{\Lambda_L}\!\big[C_Q(u_0,u_{e_1})\big]
+    = \frac{\Tr\big(\Psi_{\Lambda_L\setminus\{e_0\}}\,(C_Q\cdot K)\big)}{\Tr\big(\Psi_{\Lambda_L\setminus\{e_0\}} K\big)}
+    = \frac{\sum_{m=0}^\infty d_m\,\psi_m\,c_m\,\Lambda_m}{\sum_{m=0}^\infty d_m\,\psi_m\,c_m}
+    \;\le\; \sup_{m\ge 0}\Lambda_m.
+  \end{equation}
+  \item If the commutator-rotation infrared bound $\lambda(k)\sum_{\gamma=1}^D\widehat{G}_{\Lambda_L,\gamma}(k) \le \E_{\Lambda_L}[C_Q(u_0,u_{e_1})]$ holds for all $k\in\Lambda_L^*\setminus\{0\}$ and $\sup_{m\ge 0}\Lambda_m < \frac{2}{I_d}\int_\Omega \sum_\gamma Q_\gamma(u)^2\,d\rho(u)$, then the model exhibits spontaneous long-range order $m_Q^2 > 0$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:srp} is completely general for compact multiplicity-free Gelfand pairs with real-valued symmetric positive kernels (applying to spheres $S^{N-1}$ and projective spaces $\FP$, with natural extensions to higher-rank Grassmannians and compact Lie groups subject to real-basis verification). Specializing to all three projective families $\FP$ ($\F\in\{\R,\C,\HH\}$) reveals an exact confluent hypergeometric algebraic structure.
+
+\begin{theorem}[Unified Kummer--Tur\'an Spectral Decomposition and Goldstone Limit for $\FP$]
+\label{thm:kummer}
+Fix $\alpha\in\{\frac{1}{2},1,2\}$, $N\ge 2$, $b:=\alpha N$, and $\beta>0$, with $K_\beta(u,v)=\exp(\beta|\langle u,v\rangle|^2)$ and $Q(u)=uu^*-\frac{1}{N}I_N$ on $\FP$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Exact eigenvalues and positive three-term identity.} The zonal eigenvalues of $K_\beta$ on $\mathcal{H}_m$ are
+  \begin{equation}
+    \label{eq:cm_exact}
+    c_m^{(\alpha)}(\beta) = \beta^m\,\frac{(\alpha)_m}{(b)_{2m}}\,{}_1F_1(m+\alpha;\,2m+b;\,\beta) > 0 \qquad (m\ge 0),
+  \end{equation}
+  and their consecutive ratios $r_m:=c_m^{(\alpha)}(\beta)/c_{m-1}^{(\alpha)}(\beta)\in(0,1)$ satisfy the exact positive identity
+  \begin{equation}
+    \label{eq:pos_rec}
+    p_m\left(\frac{1}{r_m}-1\right) + q_m\big(1-r_{m+1}\big) = \frac{b+2m-1}{\beta} \qquad (\forall\,m\ge 1),
+  \end{equation}
+  where $p_m := \frac{m+\alpha-1}{b+2m-2}\in(0,1)$ and $q_m := \frac{b-\alpha+m}{b+2m}\in(0,1)$. Moreover, every ratio $r_m(\beta)$ ($m\ge 1$) is strictly increasing in $\beta>0$, with $\frac{d}{d\beta}r_{m+1}(\beta) = \frac{2m+b}{m+b-\alpha}\operatorname{Var}_{p_{m,\beta}}(s) > 0$, whence $\Lambda_0(\beta)$ is strictly decreasing in $\beta>0$.
+  \item \emph{Exact spectral multiplier and intrinsic-dimension Goldstone limit.} With Jacobi multiplication weights $A_m=\frac{m}{b+2m-1}p_m$ and $G_m=\frac{b+m-1}{b+2m-1}q_m$ ($A_0=0$, $G_0=1-\frac{1}{N}$), the eigenvalues $\Lambda_m(\beta)$ of $C_Q\cdot K_\beta$ divided by $c_m^{(\alpha)}(\beta)$ are
+  \begin{equation}
+    \label{eq:Lambda_m}
+    \Lambda_m(\beta) = G_m\left(\frac{1}{r_{m+1}}-r_{m+1}\right) - A_m\left(\frac{1}{r_m}-r_m\right),
+    \qquad
+    \Lambda_0(\beta) = \left(1-\frac{1}{N}\right)\!\left(\frac{1}{r_1(\beta)}-r_1(\beta)\right),
+  \end{equation}
+  yielding the physical-space identity $C_{\FP}(t;\beta)e^{\beta t} = \sum_{m=0}^\infty d_m G_m(r_{m+1}^{-1}-r_{m+1})(c_m R_m(t)-c_{m+1}R_{m+1}(t))$ and the exact high-mode intrinsic-dimension Goldstone limit
+  \begin{equation}
+    \label{eq:goldstone}
+    \lim_{m\to\infty}\Lambda_m(\beta) = \frac{2\alpha(N-1)}{\beta} = \frac{\dim_{\R}(\FP)}{\beta}.
+  \end{equation}
+  \item \emph{Strictly decreasing closed-form tail upper bound.} For every $N\ge 3$ and every $m\ge 1$ such that $D(m):=\frac{b+2m-1}{\beta}-\frac{b-2\alpha}{b+2m-2}>0$ (hence $D(m+2)>0$),
+  \begin{align}
+    \label{eq:Umon}
+    \Lambda_m(\beta) &< U_{\mathrm{mon}}(m;\alpha,N,\beta) \nonumber\\
+    &:= \frac{2(b-\alpha)}{\beta} + \frac{b+1-2\alpha}{\beta}\!\left(\frac{(b-\alpha)(b-1)}{(\alpha+m)(b+2m-1)} + \frac{2b-2\alpha-1}{b+2m-1}\right) \nonumber\\
+    &\qquad + \frac{b-2\alpha}{2(b+2m-2)} + \frac{G_m}{2p_{m+1}D(m+2)} + \frac{1}{4D(m)},
+  \end{align}
+  where every term of $U_{\mathrm{mon}}(m;\alpha,N,\beta)$ is strictly decreasing in $m$ and $\lim_{m\to\infty}U_{\mathrm{mon}}(m)=\frac{2\alpha(N-1)}{\beta}$.
+  \item \emph{Exact $O(d^{-2})$ FSS breaking for all $N\ge 3$.} As $\beta\to 0$,
+  \begin{equation}
+    \label{eq:small_beta}
+    \Lambda_0(\beta) = \frac{(N-1)(\alpha N+1)}{\beta} - \frac{(N-2)(N-1)(\alpha N+1)}{N(\alpha N+2)} + O(\beta),
+  \end{equation}
+  strictly improving $\beta_c^{\FSS}(\FP,\Z^d)$ at order $O(d^{-2})$ by $\frac{N(N-2)(\alpha N+1)^2}{4(\alpha N+2)d^2}+O(d^{-3})$ for every $N\ge 3$ (vanishing identically at $N=2$, where $O(N)$ improvement begins at $O(d^{-3})$~\cite{Eriksson2026ON}).
+\end{enumerate}
+\end{theorem}
+
+Combining Theorems~\ref{thm:srp} and~\ref{thm:kummer} breaks the 44-year $\Theta(\alpha N^2)$ barrier to linear $O(\alpha N)$ scaling both non-asymptotically for all $(d,N)$ and asymptotically with an exact universal constant.
+
+\begin{theorem}[Breaking the $\Theta(\alpha N^2)$ Barrier to Linear $O(\alpha N)$ Scaling]
+\label{thm:linearN}
+Let $\F\in\{\R,\C,\HH\}$ ($\alpha\in\{\frac{1}{2},1,2\}$) and $d\ge 3$.
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item \emph{Explicit non-asymptotic linear-$N$ bound.} For every $d\ge 3$, every $N\ge 3$, and every $\alpha\in\{\frac{1}{2},1,2\}$,
+  \begin{equation}
+    \label{eq:nonasymp_4aN}
+    \beta_c^{\LRO}(\FP,\Z^d) \;\le\; 4\,\alpha N
+    \qquad\Big(\text{i.e., } 2N\text{ for }\RP,\;\; 4N\text{ for }\CP,\;\; 8N\text{ for }\HP\Big),
+  \end{equation}
+  improving over $\beta_c^{\FSS}(\FP,\Z^d)=\frac{1}{2}N(\alpha N+1)I_d=\Theta(\alpha N^2)$ by an entire factor of $N$.
+  \item \emph{Exact division-algebra-universal large-$N$ Spectral-RP constant.} For every compact interval $[\tilde{\beta}_0,4]$ with $\tilde{\beta}_0>1$, as $N\to\infty$ with $\beta=\tilde{\beta}\alpha N$, the spectral multipliers converge uniformly in $(m,\tilde{\beta})\in\Z_{\ge 0}\times[\tilde{\beta}_0,4]$ to the strictly decreasing master profile ($w:=2m/(\alpha N)+1\ge 1$)
+  \begin{equation}
+    \label{eq:Ew_master}
+    E_{\tilde{\beta}}(w) = \frac{2}{\tilde{\beta}} + \frac{2}{\tilde{\beta}\Big(\sqrt{w^2 + \tilde{\beta}(\tilde{\beta}-2)} + (\tilde{\beta}-1)\Big)},
+    \qquad
+    \sup_{w\ge 1}E_{\tilde{\beta}}(w) = E_{\tilde{\beta}}(1) = \frac{2\tilde{\beta}-1}{\tilde{\beta}(\tilde{\beta}-1)}.
+  \end{equation}
+  Consequently, for every fixed $d\ge 3$ and every $\F\in\{\R,\C,\HH\}$,
+  \begin{equation}
+    \label{eq:gamma_srp}
+    \limsup_{N\to\infty}\frac{\beta_c^{\LRO}(\FP,\Z^d)}{\alpha N}
+    \;\le\; \gamma_{\SRP}(d)
+    := \frac{1+\sqrt{1+I_d^2}}{1-I_d+\sqrt{1+I_d^2}}
+    = 1 + \frac{1}{2d} + O(d^{-2}),
+  \end{equation}
+  with $\gamma_{\SRP}(3)=1.31297467\dots$ ($\beta_c^{\LRO}\lesssim 0.6565N$ for 3D $\RP$), $\gamma_{\SRP}(4)=1.17838764\dots$, and $\gamma_{\SRP}(5)=1.12882713\dots$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Machine-Checked Zero-Float Exact-$\Q$ and Lean~4.36.0 Benchmark Bounds]
+\label{thm:cert}
+All $24$ rational upper bounds in Table~\ref{tab:benchmarks}---covering $\RP$, $\CP$, and $\HP$ across $d\in\{3,4,5\}$ and $N\in\{3,4,5,10,20,40\}$---are rigorously certified over the entire infinite half-line $[\beta_{\mathrm{cert}},\infty)$ (matching the strict all-$\beta'>\beta$ definition of $\beta_c^{\LRO}$) with zero floating-point arithmetic by our AST-audited stdlib-only exact-$\Q$ verifier (\nolinkurl{src/verify_zero_float.py}), paired with exact Dobrushin uniqueness lower bounds $\beta_c^{\LRO}(\FP,\Z^d) \ge \log\!\big(\frac{2d+1}{2d-1}\big)$ ($0.336472$ in $d=3$, $0.251314$ in $d=4$, $0.200670$ in $d=5$). In particular:
+\begin{itemize}[leftmargin=1.8em,itemsep=2pt]
+  \item \textbf{3D Lebwohl--Lasher ($\R P^2$):} $0.336472 < \beta_c^{\LRO}(\R P^2,\Z^3) < \frac{4041}{2500} = 1.6164$ ($T_c^* > 0.9279$ vs.\ FSS $T_c^{\FSS}<0.7914$ and MC $T_c^*\approx 1.1225$), closing $49.9\%$ of the 44-year Angelescu--Zagrebnov $\beta_c$ gap ($41.3\%$ in $T_c^*$);
+  \item \textbf{3D $\R P^{39}$ ($N=40$):} $\beta_c^{\LRO}(\R P^{39},\Z^3) < \frac{27749}{1000}=27.749$ vs.\ FSS $212.294$ ($7.65\times$ sharper);
+  \item \textbf{3D $\C P^{39}$ ($N=40$):} $\beta_c^{\LRO}(\C P^{39},\Z^3) < \frac{5193}{100}=51.930$ vs.\ FSS $414.479$ ($7.98\times$ sharper);
+  \item \textbf{3D $\HH P^{19}$ ($N=20$):} $\beta_c^{\LRO}(\HH P^{19},\Z^3) < \frac{23841}{500}=47.682$ vs.\ FSS $207.239$ ($4.35\times$ sharper).
+\end{itemize}
+All finite algebraic identities, the trace-ratio convex-combination ceiling, the Watson tail polynomial positivity bound, the non-asymptotic $4\alpha N$ margins, the high-$d$ zero-mode dominance over $U_{\mathrm{mon}}(1)$, and all $24$ cleared-integer Dobrushin--Spectral-RP--FSS chains linked to Watson $I_d^{\mathrm{lo}}$ are kernel-checked in $12$ standalone pure-\texttt{Init} Lean~4.36.0 theorems (in \nolinkurl{lean/ProjectiveSpectralRPBounds.lean}).
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:srp}: Spectral Reflection-Positivity Trace-Ratio Inequality}
+\label{sec:srp}
+
+To make the paper completely self-contained and independent of any unrefereed work, we first give a complete proof of Lemma~\ref{lem:comm_ir} (the Hilbert-space commutator-rotation infrared bound on $\FP$, introduced for $O(N)$ in~\cite{Eriksson2026ON}), explicitly resolving finite-rank signed edge weights, compact-group maximizer attainment, and uniform $M\to\infty$ residual convergence; we then establish the positive-semidefinite exterior marginal theorem on $\Lambda_L$.
+
+\begin{lemma}[Hilbert-Space Commutator-Rotation Infrared Bound on $\FP$]
+\label{lem:comm_ir}
+Let $(\Omega,\rho)=(\FP,\rho)$, $K=K_\beta$ with kernel $e^{\beta|\langle u,v\rangle|^2}$, and $\{Q_\gamma\}_{\gamma=1}^{D_{\alpha,N}}$ an orthonormal basis of $\mathcal{V}_{\F,N}$. On every even periodic torus $\Lambda_L=(\Z/L\Z)^d$ ($L\ge 4$ even, $d\ge 3$) and for every $k\in\Lambda_L^*\setminus\{0\}$,
+\begin{equation}
+  \label{eq:comm_ir}
+  \lambda(k)\sum_{\gamma=1}^{D_{\alpha,N}} \widehat{G}_{\Lambda_L,\gamma}(k)
+  \;\le\; \E_{\Lambda_L,\beta}\!\big[C_Q(u_0,u_{e_1};\beta)\big],
+\end{equation}
+where $\widehat{G}_{\Lambda_L,\gamma}(k) := \sum_{x\in\Lambda_L} e^{-ik\cdot x}\E_{\Lambda_L,\beta}[Q_\gamma(u_0)Q_\gamma(u_x)]$.
+\end{lemma}
+
+\begin{proof}
+Fix a single real component $f=Q_\gamma\in L^\infty(\FP,\R)$ ($\|f\|_\infty\le 1$) and a truncation level $M\ge 2$. Let $V_M := \bigoplus_{m=0}^M \mathcal{H}_m \subset L^2(\FP,\rho;\R)$ (finite real dimension $D_M := \sum_{m=0}^M d_m$), with orthogonal projection $\Pi_M$ and real orthonormal basis $\{e_j\}_{j=1}^{D_M}$. Since $K_\beta$ is compact, self-adjoint, real-valued, and strictly positive on $V_M$ ($c_m^{(\alpha)}(\beta)>0$ by~\eqref{eq:cm_exact}), the finite-rank real operator
+\[
+  B_M := \Pi_M K_\beta^{-1/2}[M_f, K_\beta] K_\beta^{-1/2}\Pi_M : V_M \to V_M
+\]
+is bounded and skew-adjoint ($B_M^*=-B_M$) on the real Hilbert space $V_M$, generating a one-parameter subgroup of orthogonal transformations $R_M(\phi):=e^{\phi B_M}\in SO(V_M)$. Let $G_M := \overline{\{R_M(\phi):\phi\in\R\}}\subset SO(V_M)$ be its closure in the compact Lie group $SO(V_M)$; thus $G_M$ is a compact abelian subgroup of $SO(V_M)$.
+
+\textbf{Step 1: Global Gaussian domination via compact-group reflection maximization.}
+For any group-valued field $g=(g_x)_{x\in\Lambda_L}\in G_M^{\Lambda_L}$, define the continuous real-valued edge kernel and partition function
+\begin{align*}
+  \widetilde{K}_M(g_x,g_y;u_x,u_y) &:= \big\langle g_x \Pi_M K_\beta^{1/2}\delta_{u_x},\, g_y \Pi_M K_\beta^{1/2}\delta_{u_y}\big\rangle_{V_M} \\
+  &\quad + \big\langle (I-\Pi_M)K_\beta^{1/2}\delta_{u_x},\, (I-\Pi_M)K_\beta^{1/2}\delta_{u_y}\big\rangle_{L^2}, \\
+  \widetilde{Z}_M(g) &:= \int_{(\FP)^{\Lambda_L}} \prod_{\{x,y\}\in E(\Lambda_L)} \widetilde{K}_M(g_x,g_y;u_x,u_y)\,d\rho^{\otimes\Lambda_L}.
+\end{align*}
+Note that $\widetilde{K}_M(g_x,g_y;u_x,u_y)$ may take negative values for $g_x\neq g_y$, and that $\widetilde{K}_M(I,I;u,v)=K_\beta(u,v)$ identically (so $\widetilde{Z}_M(I)=Z_{\Lambda_L}(\beta)>0$). Fix any bond-bisecting reflection $\Theta:\Lambda_L\to\Lambda_L$ partitioning $\Lambda_L=\Lambda_-\sqcup\Lambda_+$ with cut edges $E_{\mathrm{cut}}=\{\{e_-,e_+\}: e_+=\Theta(e_-)\}$ and internal edge sets $E_\pm\subset\Lambda_\pm\times\Lambda_\pm$. Let $W_\pm(u_{\Lambda_\pm};g_\pm):=\prod_{\{x,y\}\in E_\pm}\widetilde{K}_M(g_x,g_y;u_x,u_y)\in\R$ (requiring \emph{no} positivity of $W_\pm$). Expanding $\widetilde{K}_M(g_{e_-},g_{e_+};u_{e_-},u_{e_+})$ on each cut edge $e\in E_{\mathrm{cut}}$ in an orthonormal real eigenbasis $\{\phi_\nu\}_{\nu\ge 1}$ of $L^2(\FP,\rho;\R)$ aligned with $V_M\oplus V_M^\perp$ (where $g_x$ acts on $V_M$ and acts as $I$ on $V_M^\perp$) yields an absolutely convergent sum of real products
+\[
+  \widetilde{Z}_M(g) = \sum_{\{\nu_e\}} F_-(g_-;\{\nu_e\})\,F_+(g_+;\{\nu_e\}),
+\]
+where $F_\pm(g_\pm;\{\nu_e\}) := \int W_\pm(u_{\Lambda_\pm};g_\pm)\prod_{e\in E_{\mathrm{cut}}} \langle g_{e_\pm}K_\beta^{1/2}\delta_{u_{e_\pm}},\phi_{\nu_e}\rangle\,d\rho^{\otimes\Lambda_\pm} \in \R$ (absolute convergence follows from Mercer's bound $\sum_\nu \langle K_\beta^{1/2}\delta_u,\phi_\nu\rangle^2 = K_\beta(u,u) = e^\beta$ and orthogonality of $g_x\in SO(V_M)$). By Cauchy--Schwarz on $\ell^2$ (valid for arbitrary real signed $F_\pm$),
+\begin{equation}
+  \label{eq:cs_signed}
+  \big|\widetilde{Z}_M(g)\big|^2
+  \;\le\; \left(\sum_{\{\nu_e\}} F_-(g_-;\{\nu_e\})^2\right)\!\left(\sum_{\{\nu_e\}} F_+(g_+;\{\nu_e\})^2\right)
+  = \widetilde{Z}_M(\tilde{g}_-)\,\widetilde{Z}_M(\tilde{g}_+),
+\end{equation}
+where $\tilde{g}_+$ equals $g_+$ on $\Lambda_+$ and $g_+\circ\Theta$ on $\Lambda_-$ (and symmetrically for $\tilde{g}_-$); indeed, on every cut edge $e=\{e_-,e_+\}$, $\tilde{g}_+(e_-)=\tilde{g}_+(e_+)=g_{e_+}$, so $\langle g_{e_+}K_\beta^{1/2}\delta_{u_{e_-}}, g_{e_+}K_\beta^{1/2}\delta_{u_{e_+}}\rangle = K_\beta(u_{e_-},u_{e_+})$ by orthogonality of $g_{e_+}$, and on internal edges $\{x,y\}\subset\Lambda_-$, relabeling $u_x\mapsto u_{\Theta x}$ matches $W_+$. In particular, $\widetilde{Z}_M(\tilde{g}_\pm)\ge 0$ automatically.
+
+Because $G_M^{\Lambda_L}$ is \emph{compact} and $\widetilde{Z}_M$ is continuous, $M_* := \max_{g\in G_M^{\Lambda_L}} |\widetilde{Z}_M(g)|$ is attained. Among all global maximizers $\{g\in G_M^{\Lambda_L} : |\widetilde{Z}_M(g)|=M_*\}$, choose $g^*$ maximizing the finite integer $N(g) := \#\{\{x,y\}\in E(\Lambda_L) : g_x = g_y\} \in \{0,1,\dots,|E(\Lambda_L)|\}$. Suppose for contradiction that $N(g^*) < |E(\Lambda_L)|$; then there exists an edge $e_0=\{x_0,y_0\}$ with $g^*_{x_0}\neq g^*_{y_0}$. Reflecting across the bond-bisecting hyperplane $\Theta$ cutting $e_0$,~\eqref{eq:cs_signed} forces $M_*^2 = |\widetilde{Z}_M(g^*)|^2 \le \widetilde{Z}_M(\tilde{g}^*_-) \widetilde{Z}_M(\tilde{g}^*_+) \le M_*^2$, so both $\tilde{g}^*_-$ and $\tilde{g}^*_+$ are also global maximizers. Writing $N(g^*) = N_+ + N_- + N_{\mathrm{cut}}$ (with $N_{\mathrm{cut}}<|E_{\mathrm{cut}}|$ since $e_0\in E_{\mathrm{cut}}$ has $g^*_{x_0}\neq g^*_{y_0}$), every cut edge becomes constant under both reflections, so $N(\tilde{g}^*_\pm) = 2N_\pm + |E_{\mathrm{cut}}|$, whence
+\[
+  N(\tilde{g}^*_+) + N(\tilde{g}^*_-) = 2(N_+ + N_-) + 2|E_{\mathrm{cut}}| = 2N(g^*) + 2\big(|E_{\mathrm{cut}}|-N_{\mathrm{cut}}\big) > 2N(g^*).
+\]
+Thus $\max(N(\tilde{g}^*_+),N(\tilde{g}^*_-)) > N(g^*)$, contradicting maximality of $N(g^*)$. Hence $N(g^*)=|E(\Lambda_L)|$, so $g^*_x\equiv g_0$ is constant on the connected torus $\Lambda_L$, and by $SO(V_M)$-invariance $\widetilde{Z}_M(g^*)=\widetilde{Z}_M(I)=Z_{\Lambda_L}(\beta)$. Specializing to $g_x = R_M(a_x)\in G_M$ yields global Gaussian domination $|Z_M(a)|\le Z_M(0)=Z_{\Lambda_L}(\beta)$ for all $a\in\R^{\Lambda_L}$, where $Z_M(a):=\widetilde{Z}_M((R_M(a_x))_{x\in\Lambda_L})$.
+
+\textbf{Step 2: Second variation and uniform $M\to\infty$ residual convergence.}
+Since $Z_M(\varepsilon a)\le Z_M(0)$ for all $\varepsilon\in\R$ and $Z_M(\varepsilon a)$ is smooth in $\varepsilon$, we have $\frac{d^2}{d\varepsilon^2}\big|_{\varepsilon=0} Z_M(\varepsilon a)\le 0$. Expanding
+\begin{align*}
+  \widetilde{K}_M(R_M(\varepsilon a_x),R_M(\varepsilon a_y);u,v)
+  &= K_\beta(u,v) + \varepsilon(a_y-a_x)\langle K_\beta^{1/2}\delta_u, B_M K_\beta^{1/2}\delta_v\rangle \\
+  &\quad + \tfrac{\varepsilon^2}{2}(a_y-a_x)^2\langle K_\beta^{1/2}\delta_u, B_M^2 K_\beta^{1/2}\delta_v\rangle + O(\varepsilon^3)
+\end{align*}
+gives exact operator identities on $L^2(\FP,\rho;\R)$:
+\[
+  K_\beta^{1/2}B_M K_\beta^{1/2} = \Pi_M[M_f,K_\beta]\Pi_M,
+  \qquad
+  K_\beta^{1/2}B_M^2 K_\beta^{1/2} = \Pi_M[M_f,K_\beta]\Pi_M K_\beta^{-1}\Pi_M[M_f,K_\beta]\Pi_M.
+\]
+The first-order residual is exactly $E_M^{(1)} := [M_f,K_\beta] - \Pi_M[M_f,K_\beta]\Pi_M = (I-\Pi_M)[M_f,K_\beta] + \Pi_M[M_f,K_\beta](I-\Pi_M)$. Let $P_m$ be the orthogonal projection onto $\mathcal{H}_m$, so $K_\beta = \sum_{m=0}^\infty c_m P_m$ with $c_m := c_m^{(\alpha)}(\beta)$ strictly decreasing ($0<c_{m+1}<c_m$ by Theorem~\ref{thm:kummer}(a)) and $\|P_m\delta_u\|_{L^2}^2 = P_m(u,u) = d_m R_m(1) = d_m$ for all $u\in\FP$. Because $M_f$ maps $\mathcal{H}_n$ into $\mathcal{H}_{n-1}\oplus\mathcal{H}_n\oplus\mathcal{H}_{n+1}$ (by~\eqref{eq:jacobi_mult}) with $\|P_m M_f P_n\|_{\mathrm{op}}\le \|f\|_\infty\le 1$ and $P_m[M_f,K_\beta]P_m = 0$ identically, every nonzero block satisfies $|m-n|=1$ and
+\[
+  \big|\langle\delta_u, P_m[M_f,K_\beta]P_n\delta_v\rangle\big|
+  = \big|\langle P_m\delta_u,\, P_m M_f P_n (c_n - c_m) P_n\delta_v\rangle\big|
+  \;\le\; \sqrt{d_m d_n}\,|c_n - c_m|\,\mathbf{1}_{|m-n|=1}.
+\]
+Summing over all $(m,n)$ with $\max(m,n)>M$ gives the explicit uniform sup-norm bound
+\[
+  \|E_M^{(1)}\|_\infty
+  \;\le\; 2\sum_{m=M}^\infty \sqrt{d_m d_{m+1}}\,(c_m - c_{m+1})
+  \;\le\; 2\sum_{m=M}^\infty d_{m+1}\,c_m.
+\]
+Similarly, expanding the second-order operator difference
+\[
+  E_M^{(2)} := [M_f,K_\beta]K_\beta^{-1}[M_f,K_\beta] - \Pi_M[M_f,K_\beta]\Pi_M K_\beta^{-1}\Pi_M[M_f,K_\beta]\Pi_M
+\]
+as a sum over triples $(m,k,n)\notin\{0,\dots,M\}^3$ of $P_m[M_f,K_\beta]P_k K_\beta^{-1} P_k[M_f,K_\beta]P_n$, every nonzero triple satisfies $|m-k|=|k-n|=1$ (hence $m,n\in\{k-1,k+1\}$ and $k\ge M$) with operator norm at most $|c_k-c_m|\,c_k^{-1}|c_n-c_k|\le c_{k-1}^2/c_k = c_{k-1} r_k^{-1}$. Multiplying by $\|P_m\delta_u\|_{L^2}\|P_n\delta_v\|_{L^2}=\sqrt{d_m d_n}\le d_{k+1}$ and summing over the four pairs $(m,n)\in\{k-1,k+1\}^2$ yields the explicit uniform bound
+\[
+  \|E_M^{(2)}\|_\infty
+  \;\le\; 4\sum_{k=M}^\infty d_{k+1}\,c_{k-1}\,r_k^{-1}.
+\]
+By~\eqref{eq:cm_exact} and~\eqref{eq:jacobi_mult},
+\begin{align*}
+  d_m c_m^{(\alpha)}(\beta)
+  &= \frac{(2m+b-1)(b-\alpha)_m(b-1)_m}{(b-1)\,m!\,(b)_{2m}}\,\beta^m\,{}_1F_1(m+\alpha;2m+b;\beta) \\
+  &= \Theta\!\left(m^{\alpha(N-1)-1}\frac{m!\,\beta^m}{(2m)!}\right)
+   = O\!\left(m^{\alpha(N-1)-1}\frac{\beta^m}{m!}\right),
+\end{align*}
+while $d_{k+1}/d_{k-1}=O(1)$ and $r_k^{-1}=O(k/\beta)$. Thus the summands in both $\|E_M^{(1)}\|_\infty$ and $\|E_M^{(2)}\|_\infty$ are $O(k^{\alpha(N-1)}\beta^{k-2}/(k-1)!)$, proving super-exponential uniform convergence $\|E_M^{(1)}\|_\infty\to 0$ and $\|E_M^{(2)}\|_\infty\to 0$ on $\FP\times\FP$ as $M\to\infty$. Because $\Lambda_L$ is finite and $K_\beta(u,v)\ge 1$ everywhere (so every edge factor $K_\beta^{-1}(u,v)\le 1$ is uniformly bounded), passing to $M\to\infty$ inside the finite-volume integral $\frac{d^2}{d\varepsilon^2}\big|_{\varepsilon=0} Z_M(\varepsilon a)\le 0$ is justified directly by uniform convergence on the compact product $(\FP)^{\Lambda_L}$, yielding
+\begin{align*}
+  &\sum_{x,y\in\Lambda_L}(\Delta a)_x(\Delta a)_y\,\E_{\Lambda_L,\beta}[f(u_x)f(u_y)] \\
+  &\qquad\le \sum_{\{x,y\}\in E(\Lambda_L)}(a_x-a_y)^2\,
+  \E_{\Lambda_L,\beta}\!\left[\frac{(K_\beta M_f K_\beta^{-1} M_f K_\beta)(u_x,u_y)}{K_\beta(u_x,u_y)} - f(u_x)f(u_y)\right].
+\end{align*}
+Testing against the real Fourier modes $\cos(k\cdot x)$ and $\sin(k\cdot x)$ (adding the two inequalities), using translation invariance, and summing over $\gamma=1,\dots,D_{\alpha,N}$ yields~\eqref{eq:comm_ir}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:srp}]
+\textbf{Part (a): Positive semidefiniteness of $\Psi_{\Lambda_L\setminus\{e_0\}}$.}
+Fix the nearest-neighbor edge $e_0=(0,e_1)$ on the even periodic torus $\Lambda_L=(\Z/L\Z)^d$, where we identify $0\equiv (L,0,\dots,0)$ in the first coordinate. Let $\Theta:\Lambda_L\to\Lambda_L$ be the reflection across the pair of bond-bisecting hyperplanes $\{x_1=\frac{1}{2}\}$ and $\{x_1=\frac{L+1}{2}\}$: explicitly, $\Theta(x_1,x_\perp) := (L+1-x_1\bmod L,\,x_\perp)$. Then $\Lambda_L$ partitions disjointly into two mirror halves
+\[
+  \Lambda_+ := \{x\in\Lambda_L : 1\le x_1\le L/2\},
+  \qquad
+  \Lambda_- := \{x\in\Lambda_L : L/2+1\le x_1\le L\} = \Theta(\Lambda_+),
+\]
+with $e_1=(1,0,\dots,0)\in\Lambda_+$ and $0=(L,0,\dots,0)=\Theta(e_1)\in\Lambda_-$. The edge set $E(\Lambda_L)$ partitions into internal edges $E_+\subset \Lambda_+\times\Lambda_+$, their mirror images $E_-=\Theta(E_+)\subset\Lambda_-\times\Lambda_-$, and cut edges $E_{\mathrm{cut}}=\{\{y,\Theta(y)\}: y\in\partial\Lambda_-\}$ crossing the two reflection hyperplanes. Note that $e_0=\{0,e_1\}\in E_{\mathrm{cut}}$, and every remaining cut edge $e=\{e_-,e_+\}\in E_{\mathrm{cut}}\setminus\{e_0\}$ connects a boundary site $e_-\in\Lambda_-$ to its exact mirror image $e_+=\Theta(e_-)\in\Lambda_+$.
+
+Let $W_+(u_{\Lambda_+}):=\prod_{e\in E_+}K(u_e,v_e)\ge 0$ and $W_-(u_{\Lambda_-}):=\prod_{e\in E_-}K(u_e,v_e)=W_+(\Theta u_{\Lambda_-})$. By Mercer's theorem on the compact space $\Omega$, the continuous symmetric strictly positive trace-class kernel $K$ admits the uniformly convergent spectral expansion $K(u,v)=\sum_{\nu} c_\nu \phi_\nu(u)\overline{\phi_\nu(v)}$ in an orthonormal eigenbasis $\{\phi_\nu\}$ of $L^2(\Omega,\rho)$ with $c_\nu>0$, satisfying the pointwise Cauchy--Schwarz bound $\sum_\nu c_\nu|\phi_\nu(u)||\phi_\nu(v)| \le \sqrt{K(u,u)K(v,v)}\le \|K\|_\infty<\infty$. Substituting this expansion on every edge $e\in E_{\mathrm{cut}}\setminus\{e_0\}$, for any $g\in L^2(\Omega,\rho)$ we obtain by Fubini--Tonelli (justified by the uniform bound $\|K\|_\infty^{|E_{\mathrm{cut}}|-1}$ and boundedness of $W_\pm$):
+\begin{align*}
+  \langle g,\,\Psi_{\Lambda_L\setminus\{e_0\}} g\rangle
+  &= \int_{\Omega^{\Lambda_L}} \overline{g(u_0)}\,g(u_{e_1})\,W_-(u_{\Lambda_-})\,W_+(u_{\Lambda_+})\!
+     \prod_{e\in E_{\mathrm{cut}}\setminus\{e_0\}} K(u_{e_-},u_{e_+})\,d\rho^{\otimes\Lambda_L} \\
+  &= \sum_{\{\nu_e\}} \left(\prod_{e\in E_{\mathrm{cut}}\setminus\{e_0\}} c_{\nu_e}\right)
+     \left(\int_{\Omega^{\Lambda_-}} \overline{g(u_0)}\,W_-(u_{\Lambda_-})\!\prod_{e\in E_{\mathrm{cut}}\setminus\{e_0\}} \phi_{\nu_e}(u_{e_-})\,d\rho^{\otimes\Lambda_-}\right) \\
+  &\qquad\qquad\qquad\qquad\quad \times
+     \left(\int_{\Omega^{\Lambda_+}} g(u_{e_1})\,W_+(u_{\Lambda_+})\!\prod_{e\in E_{\mathrm{cut}}\setminus\{e_0\}} \overline{\phi_{\nu_e}(u_{e_+})}\,d\rho^{\otimes\Lambda_+}\right).
+\end{align*}
+Because $W_-(u_{\Lambda_-})=W_+(\Theta u_{\Lambda_-})$ is real-valued, $0=\Theta(e_1)$, and $e_-=\Theta(e_+)$ for every $e\in E_{\mathrm{cut}}\setminus\{e_0\}$, relabeling variables by $u_{\Lambda_-}\mapsto \Theta u_{\Lambda_+}$ shows that the first parenthesized integral is the exact complex conjugate of the second. Hence
+\begin{equation}
+  \langle g,\,\Psi_{\Lambda_L\setminus\{e_0\}} g\rangle
+  = \sum_{\{\nu_e\}} \left(\prod_{e\in E_{\mathrm{cut}}\setminus\{e_0\}} c_{\nu_e}\right)
+    \left|\int_{\Omega^{\Lambda_+}} g(u_{e_1})\,W_+(u_{\Lambda_+})\!\prod_{e\in E_{\mathrm{cut}}\setminus\{e_0\}} \overline{\phi_{\nu_e}(u_{e_+})}\,d\rho^{\otimes\Lambda_+}\right|^2
+  \;\ge\; 0.
+\end{equation}
+Thus $\Psi_{\Lambda_L\setminus\{e_0\}}$ is positive semidefinite. Moreover, because $K$ and $\rho$ are $G$-invariant, $\Psi_{\Lambda_L\setminus\{e_0\}}$ commutes with the left $G$-action on $L^2(\Omega,\rho)$. Since $\Omega=G/H$ is a multiplicity-free Gelfand pair, each irreducible $G$-subspace $\mathcal{H}_m$ occurs with multiplicity $1$, so by Schur's lemma $\Psi_{\Lambda_L\setminus\{e_0\}}|_{\mathcal{H}_m} = \psi_m I_{\mathcal{H}_m}$ with $\psi_m\ge 0$. Continuity of $\Psi_{\Lambda_L\setminus\{e_0\}}(u_0,u_{e_1})$ ensures $\Psi_{\Lambda_L\setminus\{e_0\}}$ is trace-class, with $\sum_{m=0}^\infty d_m\psi_m c_m = \Tr(\Psi_{\Lambda_L\setminus\{e_0\}} K) = Z_{\Lambda_L} > 0$.
+
+\textbf{Part (b): Trace-ratio convex combination.}
+By definition of $\Psi_{\Lambda_L\setminus\{e_0\}}$, integrating out all spins except $(u_0,u_{e_1})$ yields
+\begin{align*}
+  \E_{\Lambda_L}\!\big[C_Q(u_0,u_{e_1})\big]
+  &= \frac{1}{Z_{\Lambda_L}}\int_{\Omega\times\Omega} \Psi_{\Lambda_L\setminus\{e_0\}}(u_0,u_{e_1})\,C_Q(u_0,u_{e_1})\,K(u_0,u_{e_1})\,d\rho(u_0)\,d\rho(u_{e_1}) \\
+  &= \frac{\Tr\big(\Psi_{\Lambda_L\setminus\{e_0\}}\,(C_Q\cdot K)\big)}{\Tr\big(\Psi_{\Lambda_L\setminus\{e_0\}} K\big)}.
+\end{align*}
+Since $\Psi_{\Lambda_L\setminus\{e_0\}}$, $K$, and $C_Q\cdot K$ are simultaneously diagonal on $\bigoplus_{m=0}^\infty \mathcal{H}_m$ with eigenvalues $\psi_m\ge 0$, $c_m>0$, and $c_m\Lambda_m$ respectively, and $\sum_{m=0}^\infty d_m\psi_m c_m|\Lambda_m| \le (\sup_m \psi_m)\sum_m d_m c_m|\Lambda_m| < \infty$, the trace evaluates to~\eqref{eq:trace_ratio}. Because the weights $p_m := d_m\psi_m c_m / Z_{\Lambda_L}$ satisfy $p_m\ge 0$ and $\sum_{m=0}^\infty p_m = 1$, we immediately obtain $\E_{\Lambda_L}[C_Q(u_0,u_{e_1})] = \sum_{m=0}^\infty p_m\Lambda_m \le \sup_{m\ge 0}\Lambda_m$.
+
+\textbf{Part (c): Passage to long-range order.}
+Summing $\widehat{G}_{\Lambda_L,\gamma}(k)$ over $k\in\Lambda_L^*$ and applying the infrared bound together with~\eqref{eq:trace_ratio} gives
+\begin{align*}
+  \int_\Omega \sum_{\gamma=1}^D Q_\gamma(u)^2\,d\rho(u)
+  &= \frac{1}{|\Lambda_L|}\sum_{\gamma=1}^D \widehat{G}_{\Lambda_L,\gamma}(0) + \frac{1}{|\Lambda_L|}\sum_{k\in\Lambda_L^*\setminus\{0\}}\sum_{\gamma=1}^D \widehat{G}_{\Lambda_L,\gamma}(k) \\
+  &\le \frac{1}{|\Lambda_L|}\sum_{\gamma=1}^D \widehat{G}_{\Lambda_L,\gamma}(0) + \left(\sup_{m\ge 0}\Lambda_m\right)\!\frac{1}{|\Lambda_L|}\sum_{k\neq 0}\frac{1}{\lambda(k)}.
+\end{align*}
+As $L\to\infty$, $\frac{1}{|\Lambda_L|}\sum_{k\neq 0}\frac{1}{\lambda(k)} \to \frac{I_d}{2}$. Hence whenever $\sup_{m\ge 0}\Lambda_m < \frac{2}{I_d}\int_\Omega\sum_\gamma Q_\gamma(u)^2\,d\rho(u)$, the thermodynamic condensate $m_Q^2 = \limsup_{L\to\infty}\frac{1}{|\Lambda_L|}\sum_\gamma\widehat{G}_{\Lambda_L,\gamma}(0)$ is strictly positive. By standard compactness and ergodic/extremal decomposition of translation-invariant Gibbs states~\cite{FSS1976,Georgii2011}, $m_Q^2>0$ implies spontaneous symmetry breaking (long-range orientational order).
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:kummer}: Exact Kummer--Tur\'an Spectral Structure on $\FP$}
+\label{sec:kummer}
+
+\subsection{Jacobi Zonal Harmonics and Exact Kummer Eigenvalues}
+On the rank-one projective symmetric space $\FP$ ($\alpha=\frac{1}{2}\dim_{\R}\F\in\{\frac{1}{2},1,2\}$, $b:=\alpha N$), the pushforward of Haar measure $\rho$ under $t(u,v)=|\langle u,v\rangle|^2\in[0,1]$ is the Beta distribution
+\begin{equation}
+  \label{eq:beta_weight}
+  w_{\alpha,N}(t)\,dt := \frac{\Gamma(b)}{\Gamma(\alpha)\,\Gamma(b-\alpha)}\,t^{\alpha-1}(1-t)^{b-\alpha-1}\,dt \qquad (t\in(0,1)).
+\end{equation}
+The normalized zonal spherical functions $R_m(t)$ ($R_m(1)=1$, $m\ge 0$) are the shifted Jacobi polynomials
+\begin{equation}
+  R_m(t) = \frac{P_m^{(b-\alpha-1,\,\alpha-1)}(2t-1)}{P_m^{(b-\alpha-1,\,\alpha-1)}(1)},
+  \qquad
+  d_m = \dim\mathcal{H}_m = \frac{(2m+b-1)\,(b-\alpha)_m\,(b-1)_m}{(b-1)\,m!\,(\alpha)_m},
+\end{equation}
+satisfying $\int_0^1 R_m(t)R_n(t)w_{\alpha,N}(t)\,dt = \delta_{mn}/d_m$ and the three-term multiplication law
+\begin{equation}
+  \label{eq:jacobi_mult}
+  t\,R_m(t) = A_m R_{m-1}(t) + B_m R_m(t) + G_m R_{m+1}(t) \qquad (m\ge 0),
+\end{equation}
+with $A_0=0$, $B_0=\frac{1}{N}$, $G_0=1-\frac{1}{N}$, and for all $m\ge 1$:
+\begin{equation}
+  \label{eq:AG_def}
+  p_m := \frac{m+\alpha-1}{b+2m-2},
+  \qquad
+  q_m := \frac{b-\alpha+m}{b+2m},
+  \qquad
+  A_m = \frac{m}{b+2m-1}\,p_m,
+  \qquad
+  G_m = \frac{b+m-1}{b+2m-1}\,q_m,
+\end{equation}
+and $B_m = 1-A_m-G_m$ (verified symbolically in Lean Theorem~1, \texttt{jacobi\_partition\_of\_unity}). Moreover, self-adjointness of $M_t$ on $L^2([0,1],w_{\alpha,N})$ gives the exact detailed-balance identity
+\begin{equation}
+  \label{eq:detailed_balance}
+  d_m G_m = d_{m+1} A_{m+1} \qquad (\forall\,m\ge 0).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kummer}(a)]
+\textbf{Exact eigenvalues~\eqref{eq:cm_exact}.} By Rodrigues' formula for Jacobi polynomials on $[0,1]$,
+\[
+  R_m(t) = \frac{(-1)^m}{(b-\alpha)_m}\,t^{1-\alpha}(1-t)^{1+\alpha-b}\,\frac{d^m}{dt^m}\!\Big[t^{m+\alpha-1}(1-t)^{m+b-\alpha-1}\Big].
+\]
+Integrating $c_m^{(\alpha)}(\beta)=\int_0^1 e^{\beta t} R_m(t) w_{\alpha,N}(t)\,dt$ by parts $m$ times (all boundary terms vanish because $t^{m+\alpha-1}(1-t)^{m+b-\alpha-1}$ vanishes at $t=0,1$ to order $\ge m-\frac{1}{2}>m-1$, so all derivatives of order $\le m-1$ vanish at $t=0,1$) yields the exact Euler integral representation
+\begin{equation}
+  \label{eq:cm_euler}
+  c_m^{(\alpha)}(\beta)
+  = \frac{\Gamma(b)}{\Gamma(\alpha)\Gamma(b-\alpha)}\,\frac{\beta^m}{(b-\alpha)_m}\int_0^1 e^{\beta s}\,s^{m+\alpha-1}(1-s)^{m+b-\alpha-1}\,ds.
+\end{equation}
+Expanding $e^{\beta s}=\sum_{k=0}^\infty \frac{\beta^k}{k!}s^k$ and evaluating each Beta integral $\int_0^1 s^{m+k+\alpha-1}(1-s)^{m+b-\alpha-1}\,ds = \frac{\Gamma(m+k+\alpha)\Gamma(m+b-\alpha)}{\Gamma(2m+k+b)}$ gives immediately
+\begin{equation}
+  \label{eq:cm_series}
+  c_m^{(\alpha)}(\beta)
+  = \sum_{k=0}^\infty \frac{(\alpha)_{m+k}}{(b)_{2m+k}\,k!}\,\beta^{m+k}
+  = \beta^m\,\frac{(\alpha)_m}{(b)_{2m}}\,{}_1F_1(m+\alpha;\,2m+b;\,\beta)
+  = \sum_{n=m}^\infty \frac{(\alpha)_n}{(b)_{m+n}\,(n-m)!}\,\beta^n > 0.
+\end{equation}
+
+\textbf{Exact positive three-term identity~\eqref{eq:pos_rec}.} Fix $m\ge 1$ and write $T(m,n):=\frac{(\alpha)_n}{(b)_{m+n}(n-m)!}$ for the coefficient of $\beta^n$ in $c_m^{(\alpha)}(\beta)$ (with $T(m,n)=0$ for $n<m$). For every integer $n\ge m-1$ we check the coefficient of $\beta^n$ in the identity
+\begin{equation}
+  \label{eq:rec_c}
+  p_m\,c_{m-1}^{(\alpha)}(\beta) - q_m\,c_{m+1}^{(\alpha)}(\beta) + (q_m - p_m)\,c_m^{(\alpha)}(\beta)
+  = \frac{b+2m-1}{\beta}\,c_m^{(\alpha)}(\beta).
+\end{equation}
+First note the elementary algebraic identity (kernel-checked in Lean Theorem~2, \texttt{kummer\_positive\_}\allowbreak\texttt{recurrence\_collapse}):
+\begin{equation}
+  \label{eq:qm_minus_pm}
+  q_m - p_m
+  = \frac{(b-\alpha+m)(b+2m-2) - (m+\alpha-1)(b+2m)}{(b+2m)(b+2m-2)}
+  = \frac{(b-2\alpha)(b+2m-1)}{(b+2m)(b+2m-2)}.
+\end{equation}
+For $n=m-1$, only the first term on the left of~\eqref{eq:rec_c} and the right-hand side (which is $(b+2m-1)T(m,m)$) are nonzero; their ratio is $p_m T(m-1,m-1)/((b+2m-1)T(m,m)) = \frac{m+\alpha-1}{b+2m-2}\cdot\frac{(b)_{2m}}{(b)_{2m-2}(\alpha+m-1)(b+2m-1)} = 1$. For every $n\ge m$, dividing the $\beta^n$ coefficient of~\eqref{eq:rec_c} by $T(m,n)$ reduces it to the rational identity in $n$:
+\[
+  p_m\,\frac{b+m+n-1}{n-m+1} - q_m\,\frac{n-m}{b+m+n} + (q_m - p_m)
+  = (b+2m-1)\,\frac{\alpha+n}{(b+m+n)(n-m+1)}.
+\]
+Simplifying the left-hand side directly using $p_m=\frac{m+\alpha-1}{b+2m-2}$ and $q_m=\frac{b-\alpha+m}{b+2m}$:
+\begin{align*}
+  p_m\left(\frac{b+m+n-1}{n-m+1}-1\right) &+ q_m\left(1-\frac{n-m}{b+m+n}\right)
+  = p_m\,\frac{b+2m-2}{n-m+1} + q_m\,\frac{b+2m}{b+m+n} \\
+  &= \frac{m+\alpha-1}{n-m+1} + \frac{b-\alpha+m}{b+m+n} \\
+  &= \frac{(m+\alpha-1)(b+m+n) + (b-\alpha+m)(n-m+1)}{(n-m+1)(b+m+n)} \\
+  &= \frac{(b+2m-1)(\alpha+n)}{(n-m+1)(b+m+n)}.
+\end{align*}
+This verifies~\eqref{eq:rec_c} identically for every $n\ge m-1$. Dividing~\eqref{eq:rec_c} by $c_m^{(\alpha)}(\beta)>0$ and rearranging $p_m r_m^{-1} - q_m r_{m+1} + (q_m-p_m) = p_m(r_m^{-1}-1)+q_m(1-r_{m+1})$ yields~\eqref{eq:pos_rec}. Finally, $r_{m+1}>0$ follows immediately from~\eqref{eq:cm_euler}, and $r_{m+1}<1$ holds unconditionally for every $m\ge 0$ by the two-line integration-by-parts identity $r_{m+1}=\frac{(2m+b)\mu_m-(m+\alpha)}{m+b-\alpha}$ with $\mu_m=\E_{p_m}[s]\in(0,1)$ established in Lemma~\ref{lem:bl_sandwich}(a) (Section~\ref{sec:linearN}, which uses only~\eqref{eq:cm_euler}; see Remark~\ref{rem:rm_lt_1}).
+\end{proof}
+
+\begin{remark}[Direct Proof that $0<r_m<1$ for All $m\ge 1$, $\alpha>0$, $N\ge 2$, $\beta>0$]
+\label{rem:rm_lt_1}
+In Lemma~\ref{lem:bl_sandwich} (Section~\ref{sec:linearN}), integrating $\frac{d}{ds}[s(1-s)p_m(s)]$ on $[0,1]$ yields the exact identity (valid for every $m\ge 0$):
+\[
+  r_{m+1} = \frac{(2m+b)\,\mu_m - (m+\alpha)}{m+b-\alpha}, \qquad \mu_m := \E_{p_m}[s] \in (0,1).
+\]
+Since $\mu_m < 1$, we immediately obtain $(2m+b)\mu_m - (m+\alpha) < (2m+b)-(m+\alpha) = m+b-\alpha$, hence $r_{m+1} < 1$ for every $m\ge 0$. Combined with $r_{m+1}>0$ from~\eqref{eq:cm_euler}, this establishes $0<r_m<1$ unconditionally for all $m\ge 1$, $\alpha>0$, $N\ge 2$, and $\beta>0$. Moreover, differentiating $\mu_m(\beta)=\E_{p_{m,\beta}}[s]$ with respect to $\beta$ gives $\frac{d}{d\beta}\mu_m(\beta)=\operatorname{Var}_{p_{m,\beta}}(s)>0$, whence
+\[
+  \frac{d}{d\beta}r_{m+1}(\beta) = \frac{2m+b}{m+b-\alpha}\,\operatorname{Var}_{p_{m,\beta}}(s) > 0
+  \qquad (\forall\,m\ge 0,\;\beta>0).
+\]
+Thus every Kummer ratio $r_m(\beta)$ is strictly increasing in $\beta>0$, $\Lambda_0(\beta)$ is strictly decreasing in $\beta>0$, and for every $m\ge 1$ and every interval $[\beta_L,\beta_R]$, $\Lambda_m(\beta')\le G_m(r_{m+1}(\beta_L)^{-1}-r_{m+1}(\beta_L)) - A_m(r_m(\beta_R)^{-1}-r_m(\beta_R))$ for all $\beta'\in[\beta_L,\beta_R]$.
+\end{remark}
+
+\subsection{Spectral Multipliers, Goldstone Limit, Tail Bound, and $O(d^{-2})$ Breaking}
+
+\begin{proof}[Proof of Theorem~\ref{thm:kummer}(b)--(d)]
+\textbf{Part (b): Formula~\eqref{eq:Lambda_m} and Goldstone limit~\eqref{eq:goldstone}.}
+Because $\sum_{\gamma=1}^{D_{\alpha,N}} Q_\gamma(u)Q_\gamma(v) = t(u,v)-\frac{1}{N}$ and multiplication by $Q_\gamma$ maps $\mathcal{H}_m$ into $\mathcal{H}_{m-1}\oplus\mathcal{H}_m\oplus\mathcal{H}_{m+1}$ (by~\eqref{eq:jacobi_mult}), the operator $T := \sum_{\gamma=1}^{D_{\alpha,N}} M_{Q_\gamma} K_\beta^{-1} M_{Q_\gamma}$ is well-defined on every $\mathcal{H}_m$, commutes with $G$, and acts diagonally on $\mathcal{H}_m$ with eigenvalue $\tau_m = \sum_{n=m-1}^{m+1} c_n^{-1}\sum_\gamma \|\Pi_n M_{Q_\gamma}\phi\|_{L^2}^2$ (for any unit vector $\phi\in\mathcal{H}_m$), which evaluates by~\eqref{eq:jacobi_mult} to
+\[
+  \tau_m = \frac{A_m}{c_{m-1}} + \frac{B_m - 1/N}{c_m} + \frac{G_m}{c_{m+1}} \qquad (c_m:=c_m^{(\alpha)}(\beta)).
+\]
+Meanwhile, $(M_t - \frac{1}{N})K_\beta$ acts on $\mathcal{H}_m$ with eigenvalue $A_m c_{m-1} + (B_m - \frac{1}{N})c_m + G_m c_{m+1}$. Subtracting the two eigenvalues of $C_Q\cdot K_\beta = K_\beta T K_\beta - (t-\frac{1}{N})K_\beta$, the diagonal $(B_m-\frac{1}{N})c_m$ term cancels identically, leaving
+\[
+  c_m\Lambda_m(\beta) = A_m\left(\frac{c_m^2}{c_{m-1}} - c_{m-1}\right) + G_m\left(\frac{c_m^2}{c_{m+1}} - c_{m+1}\right).
+\]
+Dividing by $c_m$ and recalling $r_m=c_m/c_{m-1}$ yields~\eqref{eq:Lambda_m}. Substituting $d_{m+1}A_{m+1}=d_m G_m$ from~\eqref{eq:detailed_balance} into $(C_Q\cdot K_\beta)(t)=\sum_{m=0}^\infty d_m c_m \Lambda_m(\beta)R_m(t)$ and shifting the index in the $A_m$ sum by $m\mapsto m+1$ produces the exact physical-space identity
+\[
+  C_{\FP}(t;\beta)\,e^{\beta t}
+  = \sum_{m=0}^\infty d_m G_m \left(\frac{1}{r_{m+1}}-r_{m+1}\right)\big(c_m R_m(t) - c_{m+1} R_{m+1}(t)\big).
+\]
+
+To establish the high-mode Goldstone limit~\eqref{eq:goldstone} and the monotone tail bound~\eqref{eq:Umon}, rewrite $\frac{1}{r}-r = (\frac{1}{r}-1)+(1-r)$ in~\eqref{eq:Lambda_m} for $m\ge 1$ and substitute $p_m(\frac{1}{r_m}-1) = \frac{b+2m-1}{\beta} - q_m(1-r_{m+1})$ from~\eqref{eq:pos_rec}. Using $A_m = \frac{m}{b+2m-1}p_m$ and the exact grouping $G_m + \frac{m}{b+2m-1}q_m = q_m$ (verified in Lean Theorem~3, \texttt{lambda\_elimination\_identity}) gives \textbf{Identity~B}:
+\begin{equation}
+  \label{eq:idB}
+  \Lambda_m(\beta) = G_m\left(\frac{1}{r_{m+1}}-1\right) + q_m(1-r_{m+1}) - A_m(1-r_m) - \frac{m}{\beta}
+  \qquad (\forall\,m\ge 1).
+\end{equation}
+For the limit $m\to\infty$, rewrite~\eqref{eq:pos_rec} as $p_m/r_m = \frac{b+2m-1}{\beta}+p_m-q_m+q_m r_{m+1}$ and evaluate at $m$ and $m+1$:
+\begin{align}
+  \label{eq:Lam_exact_elim}
+  \Lambda_m(\beta)
+  &= \frac{G_m}{p_{m+1}}\!\left(\frac{b+2m+1}{\beta} + p_{m+1} - q_{m+1} + q_{m+1}r_{m+2}\right) \nonumber\\
+  &\quad - \frac{A_m}{p_m}\!\left(\frac{b+2m-1}{\beta} + p_m - q_m + q_m r_{m+1}\right)
+   + A_m r_m - G_m r_{m+1}.
+\end{align}
+The coefficient of $\beta^{-1}$ in~\eqref{eq:Lam_exact_elim} simplifies via the exact algebraic identity (kernel-checked in Lean Theorem~4, \texttt{tail\_inv\_beta\_goldstone\_decomposition}):
+\begin{equation}
+  \label{eq:goldstone_id}
+  \frac{G_m}{p_{m+1}}(b+2m+1) - m
+  = 2(b-\alpha) + \frac{(b+1-2\alpha)\big((b-\alpha)(b-1) + (2b-2\alpha-1)m\big)}{(\alpha+m)(b+2m-1)}.
+\end{equation}
+As $m\to\infty$, the second term of~\eqref{eq:goldstone_id} is $O(1/m)$, while $p_m-q_m=O(1/m)$ by~\eqref{eq:qm_minus_pm} and $r_m=O(\beta/m)\to 0$. Hence $\lim_{m\to\infty}\Lambda_m(\beta) = \frac{2(b-\alpha)}{\beta} = \frac{2\alpha(N-1)}{\beta} = \frac{\dim_{\R}(\FP)}{\beta}$, proving~\eqref{eq:goldstone}.
+
+\textbf{Part (c): Strictly decreasing tail bound~\eqref{eq:Umon}.}
+Assume $N\ge 3$ and $m\ge 1$, so $b-2\alpha = \alpha(N-2)>0$, $b+1-2\alpha>0$, $b-\alpha>0$, and $b\ge \frac{3}{2}>1$. From~\eqref{eq:qm_minus_pm}, $q_k-p_k = \frac{(b-2\alpha)(b+2k-1)}{(b+2k)(b+2k-2)}\in\big(0,\,\frac{b-2\alpha}{b+2k-2}\big)$ for every $k\ge 1$. Moreover, $p_k = \frac{k+\alpha-1}{b+2k-2}<\frac{1}{2}$ (since $2\alpha<b$), $q_k<1$, and $A_m = \frac{m(m+\alpha-1)}{(b+2m-2)(b+2m-1)} < \frac{1}{4}$ (since $4m(m+\alpha-1) < (2m+b-2)(2m+b-1)$ follows from $b-2\alpha>0$ and $b>1$). If $D(m):=\frac{b+2m-1}{\beta}-\frac{b-2\alpha}{b+2m-2}>0$, then $D(k)$ is strictly increasing for $k\ge m$ and~\eqref{eq:pos_rec} yields $p_k/r_k > \frac{b+2k-1}{\beta} - (q_k-p_k) > D(k) > 0$, whence
+\[
+  0 < r_k < \frac{p_k}{D(k)} < \frac{1}{2D(k)} \qquad (\forall\,k\ge m).
+\]
+Now upper-bound each term of~\eqref{eq:Lam_exact_elim}:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item In~\eqref{eq:goldstone_id}, $\frac{m}{\alpha+m}<1$ gives
+  \[
+    \frac{G_m}{p_{m+1}}(b+2m+1)-m < 2(b-\alpha)+(b+1-2\alpha)\!\left(\frac{(b-\alpha)(b-1)}{(\alpha+m)(b+2m-1)}+\frac{2b-2\alpha-1}{b+2m-1}\right),
+  \]
+  which is strictly decreasing in $m$.
+  \item Since $p_{m+1}-q_{m+1}<0$, we drop $\frac{G_m}{p_{m+1}}(p_{m+1}-q_{m+1})<0$, while $-\frac{A_m}{p_m}(p_m-q_m) = \frac{m(b-2\alpha)}{(b+2m)(b+2m-2)}$ is bounded above by $\frac{b-2\alpha}{2(b+2m-2)}$, which is strictly decreasing in $m$.
+  \item Dropping the negative terms $-\frac{A_m}{p_m}q_m r_{m+1} - G_m r_{m+1} < 0$ and applying $q_{m+1}<1$, $A_m<\frac{1}{4}$, and $r_k<\frac{1}{2D(k)}$ gives $\frac{G_m}{p_{m+1}}q_{m+1}r_{m+2}+A_m r_m < \frac{G_m}{2p_{m+1}D(m+2)} + \frac{1}{8D(m)} < \frac{G_m}{2p_{m+1}D(m+2)} + \frac{1}{4D(m)}$. Because $\frac{G_m}{p_{m+1}}=\frac{(b-\alpha+m)(b+m-1)}{(\alpha+m)(b+2m-1)} = \frac{b-\alpha+m}{\alpha+m}\cdot\frac{b+m-1}{b+2m-1}$ is a product of two positive strictly decreasing functions of $m$ (as $b-\alpha>\alpha$ and $b-1>0$ for $N\ge 3$) and $D(m),D(m+2)$ are strictly increasing, this term is strictly decreasing in $m$.
+\end{enumerate}
+Summing (i)--(iii) establishes~\eqref{eq:Umon} and its strict monotonicity in $m$.
+
+\textbf{Part (d): Exact $O(d^{-2})$ FSS breaking.}
+From~\eqref{eq:cm_exact}, as $\beta\to 0$,
+\[
+  r_1(\beta)
+  = \frac{\beta}{N(b+1)}\,\frac{1+\frac{\alpha+1}{b+2}\beta+O(\beta^2)}{1+\frac{\alpha}{b}\beta+O(\beta^2)}
+  = \frac{\beta}{N(b+1)}\!\left(1 + \frac{N-2}{N(b+2)}\beta + O(\beta^2)\right),
+\]
+where we used $\frac{\alpha+1}{b+2}-\frac{1}{N} = \frac{(\alpha+1)N-(\alpha N+2)}{N(b+2)} = \frac{N-2}{N(b+2)}$ (verified in Lean Theorem~5, \texttt{high\_d\_}\allowbreak\texttt{o\_d2\_}\allowbreak\texttt{fss\_}\allowbreak\texttt{breaking\_}\allowbreak\texttt{identity}). Inverting gives
+\[
+  \Lambda_0(\beta) = \left(1-\frac{1}{N}\right)\!\left(\frac{1}{r_1(\beta)}-r_1(\beta)\right)
+  = \frac{(N-1)(b+1)}{\beta} - \frac{(N-2)(N-1)(b+1)}{N(b+2)} + O(\beta),
+\]
+proving~\eqref{eq:small_beta}. Setting $D_0:=N(b+1)$ and $\delta:=\frac{N-2}{N(b+2)}$, the Watson integral has the exact $1/d$ expansion $I_d = \frac{1}{d}+\frac{1}{2d^2}+O(d^{-3})$, so $\frac{2}{I_d}=2d-1+O(d^{-1})$. Solving $\Lambda_0(\beta_{\SRP}) = \frac{2(1-1/N)}{I_d}$ gives $\frac{D_0}{\beta_{\SRP}} - D_0\delta = 2d-1+O(d^{-1})$, whence
+\begin{align*}
+  \beta_{\SRP} &= \frac{D_0}{2d}\left(1 + \frac{1 - D_0\delta}{2d} + O(d^{-2})\right), \\
+  \beta_c^{\FSS} - \beta_{\SRP} &= \frac{D_0^2\delta}{4d^2} + O(d^{-3}) = \frac{N(N-2)(\alpha N+1)^2}{4(\alpha N+2)\,d^2} + O(d^{-3}).
+\end{align*}
+For $N\ge 3$ this coefficient is strictly positive, whereas at $N=2$ it vanishes identically. Finally, to verify $\beta_c^{\LRO}(\FP,\Z^d)\le\beta_{\SRP}$ under the strict all-$\beta'>\beta$ definition, observe that as $\beta'\to 0$ the leading $\beta'^{-1}$ coefficient of $U_{\mathrm{mon}}(1;\alpha,N,\beta')$ is
+\[
+  C_U(1) := 2(b-\alpha) + (b+1-2\alpha)\!\left(\frac{(b-\alpha)(b-1)}{(\alpha+1)(b+1)} + \frac{2b-2\alpha-1}{b+1}\right),
+\]
+which satisfies $C_U(1) < (N-1)(b+1)$ strictly for every $N\ge 3$ and every $\alpha\in\{\frac{1}{2},1,2\}$ (kernel-checked identically for all $N=3+k$, $k\in\Z_{\ge 0}$, in Lean Theorem~12, \texttt{high\_d\_tail\_}\allowbreak\texttt{strictly\_}\allowbreak\texttt{below\_}\allowbreak\texttt{zero\_mode}). Because every $\beta'\in[\beta_{\SRP},\beta_c^{\FSS}]$ satisfies $\beta'=\Theta(1/d)$ for fixed $N\ge 3$, for sufficiently large $d$ we have $D(1;\beta')>0$ and $U_{\mathrm{mon}}(1;\alpha,N,\beta') = \frac{C_U(1)}{\beta'}+O(1) < \frac{(N-1)(b+1)}{\beta'}+O(1) = \Lambda_0(\beta') \le \Lambda_0(\beta_{\SRP})$ (using strict decrease of $\Lambda_0(\beta')$ from Remark~\ref{rem:rm_lt_1}) uniformly for all $\beta'\in[\beta_{\SRP},\beta_c^{\FSS}]$. Together with classical FSS~\eqref{eq:fss_bound} covering all $\beta'>\beta_c^{\FSS}$, this proves $m_Q^2(\beta')>0$ for every $\beta'>\beta_{\SRP}$, establishing $\beta_c^{\LRO}(\FP,\Z^d)\le\beta_{\SRP}$.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:linearN}: Breaking $\Theta(\alpha N^2)$ to Linear $O(\alpha N)$ Scaling}
+\label{sec:linearN}
+
+\subsection{Part (a): Explicit Four-Line Non-Asymptotic Bound $\beta_c^{\LRO}(\FP,\Z^d) \le 4\alpha N$}
+
+\begin{lemma}[Two-Line Pochhammer Lower Bound on $r_1(\beta)$]
+\label{lem:r1_pochhammer}
+For every $\alpha\in\{\frac{1}{2},1,2\}$, $N\ge 2$, $b:=\alpha N$, and $\beta>0$,
+\begin{equation}
+  \label{eq:r1_lb}
+  r_1(\beta) > 1 - \frac{c_\alpha\,b}{\beta},
+  \qquad\text{where}\quad
+  c_\alpha := \begin{cases} 2 & \text{if }\alpha=\frac{1}{2},\\ 1 & \text{if }\alpha\in\{1,2\}. \end{cases}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Differentiating $c_0^{(\alpha)}(\beta)={}_1F_1(\alpha;b;\beta)=\int_0^1 e^{\beta t}w_{\alpha,N}(t)\,dt$ gives $\E_\beta[t] := c_0'(\beta)/c_0(\beta) = \frac{\alpha}{b}\frac{{}_1F_1(\alpha+1;b+1;\beta)}{{}_1F_1(\alpha;b;\beta)}$, and by~\eqref{eq:jacobi_mult} at $m=0$, $\E_\beta[t] = \frac{1}{N} + (1-\frac{1}{N})r_1(\beta)$, so $1-r_1(\beta)=\frac{N}{N-1}(1-\E_\beta[t])$. Applying the two elementary Kummer contiguous identities $(b-\alpha){}_1F_1(\alpha;b+1;\beta) + \alpha{}_1F_1(\alpha+1;b+1;\beta) = b{}_1F_1(\alpha;b;\beta)$ and $\beta{}_1F_1(\alpha;b+1;\beta) = b\big({}_1F_1(\alpha;b;\beta)-{}_1F_1(\alpha-1;b;\beta)\big)$ (both verified term-by-term on power series) yields
+\begin{equation}
+  \label{eq:1mEt_exact}
+  1 - \E_\beta[t]
+  = \frac{b-\alpha}{b}\,\frac{{}_1F_1(\alpha;b+1;\beta)}{{}_1F_1(\alpha;b;\beta)}
+  = \frac{b-\alpha}{\beta}\left(1 - \frac{{}_1F_1(\alpha-1;b;\beta)}{{}_1F_1(\alpha;b;\beta)}\right).
+\end{equation}
+If $\alpha\in\{1,2\}$, then $\alpha-1\ge 0$, so every Taylor coefficient of ${}_1F_1(\alpha-1;b;\beta)$ is nonnegative and ${}_1F_1(\alpha-1;b;\beta)\ge 1>0$; hence $1-\E_\beta[t] < \frac{b-\alpha}{\beta}$, giving $1-r_1(\beta) < \frac{N}{N-1}\frac{\alpha(N-1)}{\beta} = \frac{b}{\beta}$. If $\alpha=\frac{1}{2}$, then for every $k\ge 1$ the Pochhammer identity $(-\frac{1}{2})_k = -\frac{(1/2)_k}{2k-1}$ and $2k-1\ge 1$ (Lean Theorem~8) imply
+\[
+  -{}_1F_1\!\left(-\tfrac{1}{2};b;\beta\right)
+  = -1 + \sum_{k=1}^\infty \frac{1}{2k-1}\,\frac{(1/2)_k}{(b)_k}\,\frac{\beta^k}{k!}
+  < \sum_{k=1}^\infty \frac{(1/2)_k}{(b)_k}\,\frac{\beta^k}{k!}
+  < {}_1F_1\!\left(\tfrac{1}{2};b;\beta\right).
+\]
+Substituting $-\frac{{}_1F_1(-1/2;b;\beta)}{{}_1F_1(1/2;b;\beta)} < 1$ into~\eqref{eq:1mEt_exact} gives $1-\E_\beta[t] < \frac{2(b-\alpha)}{\beta}$, hence $1-r_1(\beta) < \frac{2b}{\beta}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linearN}(a)]
+Since $I_d$ is strictly decreasing in $d\ge 3$ ($I_d=\int_0^\infty (e^{-t}I_0(t))^d\,dt$ with $0<e^{-t}I_0(t)<1$ for $t>0$), it suffices to certify $I_d \le I_3 \le I_3^{\mathrm{hi}} := 5054621/10^7$ (proved in Section~\ref{sec:cert}). Fix $N\ge 3$, $\alpha\in\{\frac{1}{2},1,2\}$, $b:=\alpha N \ge \frac{3}{2}$, and $\beta := 4b$. By Theorem~\ref{thm:srp}(c), long-range order $m_Q^2(\beta')>0$ holds for every $\beta'\ge \beta$ as soon as we show $\Lambda_m(\beta') < \frac{2(1-1/N)}{I_3^{\mathrm{hi}}}$ for all $m\ge 0$ (our bounds below are strictly decreasing in $\beta'$, so verifying $\beta'=\beta=4b$ suffices for all $\beta'\ge 4b$). We treat all integers $m\ge 0$ in three completely elementary cases:
+
+\textbf{Case 3 ($m=0$).} By Lemma~\ref{lem:r1_pochhammer}, $r_1(\beta) > 1 - \frac{c_\alpha}{4} \ge \frac{1}{2}$. Since $r\mapsto r^{-1}-r$ is decreasing on $(0,1)$,
+\[
+  \Lambda_0(\beta) = \left(1-\frac{1}{N}\right)\!\left(\frac{1}{r_1(\beta)}-r_1(\beta)\right) < \frac{3}{2}\left(1-\frac{1}{N}\right) < \frac{2(1-1/N)}{I_3^{\mathrm{hi}}},
+\]
+because $\frac{3}{2}I_3^{\mathrm{hi}} < 2$ ($3\times 5054621 < 4\times 10^7$; Lean Theorem~9).
+
+\textbf{Case 1 ($1\le m < b/5$).} Let $u:=m/b\in(0,\frac{1}{5})$. By~\eqref{eq:pos_rec} and $p_m(r_m^{-1}-1)>0$,
+\[
+  1 - r_{m+1} < \frac{b+2m-1}{\beta\,q_m} = \frac{(b+2m-1)(b+2m)}{4b\,(b-\alpha+m)} < \frac{(1+2u)^2}{4\big(1-\frac{1}{N}+u\big)} \le \frac{(1+2u)^2}{4\big(\frac{2}{3}+u\big)}.
+\]
+Since $u\mapsto \frac{(1+2u)^2}{\frac{2}{3}+u}$ is strictly increasing on $[0,\frac{1}{5}]$ (its derivative has numerator $4(1+2u)(\frac{2}{3}+u)-(1+2u)^2 = (1+2u)(\frac{5}{3}+2u)>0$), we obtain $1-r_{m+1} < \frac{(7/5)^2}{4(13/15)} = \frac{147}{260}$, hence $r_{m+1} > \frac{113}{260}$. Using $G_m<1$ and $A_m(r_m^{-1}-r_m)>0$ in~\eqref{eq:Lambda_m} gives
+\[
+  \Lambda_m(\beta) < \frac{1}{r_{m+1}}-r_{m+1} < \frac{260}{113}-\frac{113}{260} = \frac{54831}{29380} < \frac{4}{3 I_3^{\mathrm{hi}}} \le \frac{2(1-1/N)}{I_3^{\mathrm{hi}}} \qquad (\forall\,N\ge 3),
+\]
+verified in cleared integers ($3\times 54831\times 5054621 < 4\times 29380\times 10^7$; Lean Theorem~9).
+
+\textbf{Case 2 ($m\ge \max(1,b/5)$).} Starting from Identity~B~\eqref{eq:idB}, drop $-A_m(1-r_m)<0$, bound $q_m(1-r_{m+1})<q_m$, and apply $p_{m+1}(r_{m+1}^{-1}-1)<\frac{b+2m+1}{\beta}$ from~\eqref{eq:pos_rec} together with~\eqref{eq:goldstone_id} (all holding unconditionally with no denominator condition!):
+\[
+  \Lambda_m(\beta)
+  < \frac{1}{4b}\!\left[2(b-\alpha) + (b+1-2\alpha)\!\left(\frac{(b-\alpha)(b-1)}{(\alpha+m)(b+2m-1)} + \frac{2b-2\alpha-1}{b+2m-1}\right)\right] + q_m.
+\]
+Now bound each of the four pieces for all $N\ge 3$, $\alpha\in\{\frac{1}{2},1,2\}$ (so $b=\alpha N\ge\frac{3}{2}>1$ and $2\alpha\ge 1$, whence $b+1-2\alpha\le b$), and $m\ge b/5$:
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item $\frac{2(b-\alpha)}{4b} < \frac{1}{2}$;
+  \item since $\alpha+m>b/5$, $b-\alpha<b$, and $\frac{b-1}{b+2m-1} < \frac{b}{b+2m} \le \frac{5}{7}$ (as $b>1$ and $2m>0$), we have $\frac{b+1-2\alpha}{4b}\cdot\frac{(b-\alpha)(b-1)}{(\alpha+m)(b+2m-1)} < \frac{1}{4}\cdot 5\cdot\frac{5}{7} = \frac{25}{28}$;
+  \item since $2\alpha\ge 1$ implies $2b-2\alpha-1\le 2b-2=2(b-1)$ and $b+2m-1-\frac{7}{5}(b-1) = 2m-\frac{2}{5}b+\frac{2}{5}\ge \frac{2}{5}>0$, we have $\frac{b+1-2\alpha}{4b}\cdot\frac{2b-2\alpha-1}{b+2m-1} < \frac{1}{4}\cdot\frac{2(b-1)}{\frac{7}{5}(b-1)} = \frac{5}{14}$;
+  \item $q_m = \frac{b-\alpha+m}{b+2m} < \frac{b+m}{b+2m} = \frac{1}{2}+\frac{b}{2(b+2m)} \le \frac{1}{2}+\frac{5}{14} = \frac{6}{7}$.
+\end{enumerate}
+Summing (i)--(iv) yields, uniformly for all $m\ge\max(1,b/5)$, $N\ge 3$, and $\alpha\in\{\frac{1}{2},1,2\}$,
+\[
+  \Lambda_m(4b) < \frac{1}{2} + \frac{25}{28} + \frac{5}{14} + \frac{6}{7} = \frac{73}{28} < \frac{4}{3I_3^{\mathrm{hi}}} \le \frac{2(1-1/N)}{I_3^{\mathrm{hi}}},
+\]
+verified in cleared integers ($3\times 73\times 5054621 < 4\times 28\times 10^7$; Lean Theorem~9). Combining Cases~1--3 proves $\sup_{m\ge 0}\Lambda_m(\beta') < \frac{2(1-1/N)}{I_d}$ for all $\beta'\ge 4\alpha N$, establishing $\beta_c^{\LRO}(\FP,\Z^d)\le 4\alpha N$.
+\end{proof}
+
+\subsection{Part (b): Five-Line Brascamp--Lieb Sandwich and Exact Universal Constant $\gamma_{\SRP}(d)$}
+
+\begin{lemma}[Exact Integration-by-Parts and Brascamp--Lieb Quadratic Sandwich]
+\label{lem:bl_sandwich}
+Fix $\alpha\in\{\frac{1}{2},1,2\}$, $N\ge 3$, $b:=\alpha N$, $\beta>0$, and $m\ge 0$. Let $p_m(s)\propto e^{\beta s}s^{m+\alpha-1}(1-s)^{m+b-\alpha-1}$ be the probability density on $(0,1)$ appearing in~\eqref{eq:cm_euler}, with mean $\mu_m:=\E_{p_m}[s]\in(0,1)$ and variance $v_m:=\operatorname{Var}_{p_m}(s)$. Then:
+\begin{enumerate}[label=(\alph*),leftmargin=2em,itemsep=2pt]
+  \item $r_{m+1} = \frac{\beta}{m+b-\alpha}\E_{p_m}[s(1-s)] = \frac{(2m+b)\mu_m - (m+\alpha)}{m+b-\alpha}$, and $\mu_m$ satisfies the exact equation
+  \begin{equation}
+    \label{eq:ibp_quad}
+    \beta\,\mu_m^2 + (2m+b-\beta)\,\mu_m - (m+\alpha) = -\beta\,v_m.
+  \end{equation}
+  \item For every $m\ge 1$ (and also for $m=0$ when $\alpha\in\{1,2\}$), $p_m$ is strictly log-concave on $(0,1)$ with $(-\log p_m)''(s) \ge 2m+b-2>0$, so the 1D Brascamp--Lieb inequality~\cite{BrascampLieb1976} gives
+  \begin{equation}
+    \label{eq:bl_var}
+    0 \;\le\; v_m \;\le\; \frac{1}{2m+b-2}.
+  \end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (a), the first formula for $r_{m+1}$ follows immediately from~\eqref{eq:cm_euler}. Integrating $\frac{d}{ds}[s(1-s)p_m(s)]$ over $[0,1]$ (boundary values vanish since $m+\alpha>0$ and $m+b-\alpha>0$) gives
+\[
+  0 = \int_0^1 \big[\beta s(1-s) + (m+\alpha)(1-s) - (m+b-\alpha)s\big]p_m(s)\,ds
+    = \beta\,\E_{p_m}[s(1-s)] - (2m+b)\mu_m + (m+\alpha).
+\]
+Substituting $\E_{p_m}[s(1-s)] = \mu_m(1-\mu_m)-v_m$ yields both $r_{m+1}=\frac{(2m+b)\mu_m-(m+\alpha)}{m+b-\alpha}$ and~\eqref{eq:ibp_quad}.
+
+For (b), write $V_m(s):=-\log p_m(s) = -\beta s - (m+\alpha-1)\log s - (m+b-\alpha-1)\log(1-s) + \text{const}$. Whenever $m\ge 1$ (or $m=0$ and $\alpha\ge 1$), both $m+\alpha-1\ge 0$ and $m+b-\alpha-1>0$ (for $N\ge 3$, $b-\alpha-1\ge 0$, and strictly $>0$ when $m\ge 1$). Since $s^{-2}>1$ and $(1-s)^{-2}>1$ on $(0,1)$,
+\[
+  V_m''(s) = \frac{m+\alpha-1}{s^2} + \frac{m+b-\alpha-1}{(1-s)^2} \ge (m+\alpha-1)+(m+b-\alpha-1) = 2m+b-2 > 0.
+\]
+By the Brascamp--Lieb variance inequality~\cite{BrascampLieb1976}, $\operatorname{Var}_{p_m}(s) \le \E_{p_m}[1/V_m''(s)] \le \frac{1}{2m+b-2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linearN}(b)]
+Fix any compact interval $[\tilde{\beta}_0,4]$ with $\tilde{\beta}_0>1$, and let $\tilde{\beta}\in[\tilde{\beta}_0,4]$, $\beta=\tilde{\beta}b$, with $b=\alpha N\to\infty$. All constants below depend only on $\tilde{\beta}_0$ (uniformly across $\tilde{\beta}\in[\tilde{\beta}_0,4]$ and $\alpha\in\{\frac{1}{2},1,2\}$).
+
+\textbf{Step 1: Zero mode $m=0$ (all three division algebras).}
+By~\eqref{eq:1mEt_exact}, $1-r_1(\beta)=\frac{1}{\tilde{\beta}}\big(1-\frac{{}_1F_1(\alpha-1;b;\beta)}{{}_1F_1(\alpha;b;\beta)}\big)$. For $\alpha\in\{1,2\}$, Lemma~\ref{lem:r1_pochhammer} gives $r_1(\beta) > 1-\frac{1}{\tilde{\beta}}$, whence $\mu_0 = (1-\frac{\alpha}{b})r_1 + \frac{\alpha}{b} > 1-\frac{1}{\tilde{\beta}}$; substituting into~\eqref{eq:ibp_quad} at $m=0$ gives $0 < \mu_0\big(\tilde{\beta}\mu_0 - (\tilde{\beta}-1)\big) = \frac{\alpha}{b} - \tilde{\beta}v_0 \le \frac{\alpha}{b}$, which immediately yields $0 < \mu_0 - (1-\frac{1}{\tilde{\beta}}) < \frac{\alpha}{(\tilde{\beta}_0-1)b} \le \frac{2}{(\tilde{\beta}_0-1)b}$ (avoiding any quadratic branch ambiguity) and hence $r_1(\beta)=1-\frac{1}{\tilde{\beta}}+O_{\tilde{\beta}_0}(1/b)$. For $\alpha=\frac{1}{2}$, write ${}_1F_1(\frac{1}{2};b;\beta)=\sum_{k=0}^\infty T_k$ with $T_k=\frac{(1/2)_k}{(b)_k}\frac{(\tilde{\beta}b)^k}{k!}>0$. Set $k_1 := \lceil \frac{1}{2(1-\tilde{\beta}_0^{-1/4})}\rceil$, $c_1 := \tilde{\beta}_0^{1/4}-1>0$, $k_0 := \lfloor c_1 b\rfloor$, and $k_{\mathrm{mid}} := \lfloor k_0/2\rfloor$ (for $b$ large enough that $k_{\mathrm{mid}}>k_1$). For every $k_1\le k\le k_0$ and every $\tilde{\beta}\in[\tilde{\beta}_0,4]$,
+\[
+  \frac{T_{k+1}}{T_k} = \frac{k+\tfrac{1}{2}}{k+1}\cdot\frac{\tilde{\beta}}{1+k/b}
+  \;\ge\; \left(1-\frac{1}{2(k_1+1)}\right)\frac{\tilde{\beta}_0}{1+c_1}
+  \;\ge\; \tilde{\beta}_0^{-1/4}\cdot\tilde{\beta}_0^{3/4} = \tilde{\beta}_0^{1/2} > 1.
+\]
+Hence for $k_1\le k\le k_{\mathrm{mid}}$, $T_k\le \tilde{\beta}_0^{-(k_0-k)/2}T_{k_0}$, while for $0\le k<k_1$ and $b\ge k_1$, $T_k = \frac{(1/2)_k}{k!}\frac{b^k}{(b)_k}\tilde{\beta}^k \le \tilde{\beta}^k \le 4^k$ (giving $\sum_{k=0}^{k_1-1} T_k \le 4^{k_1}$) whereas $T_{k_1}\ge \frac{(1/2)_{k_1}}{k_1!}(\frac{\tilde{\beta}_0}{2})^{k_1}=:c_*(\tilde{\beta}_0)>0$ (since $(b)_{k_1}\le (2b)^{k_1}$). Summing gives
+\[
+  \frac{\sum_{k=0}^{k_{\mathrm{mid}}} T_k}{{}_1F_1(\frac{1}{2};b;\beta)}
+  \le \frac{1}{T_{k_0}}\sum_{k=0}^{k_{\mathrm{mid}}} T_k
+  \le \left(\frac{4^{k_1}}{c_*(\tilde{\beta}_0)} + \frac{1}{1-\tilde{\beta}_0^{-1/2}}\right)\tilde{\beta}_0^{-(k_0-k_{\mathrm{mid}})/2}
+  \le C_0(\tilde{\beta}_0)\,e^{-c_2(\tilde{\beta}_0)b}.
+\]
+Using $|(-\frac{1}{2})_k|=\frac{(1/2)_k}{2k-1}\le \frac{(1/2)_k}{2k_{\mathrm{mid}}+1}$ for all $k>k_{\mathrm{mid}}$ yields $|\frac{{}_1F_1(-1/2;b;\beta)}{{}_1F_1(1/2;b;\beta)}|\le C_0(\tilde{\beta}_0)e^{-c_2(\tilde{\beta}_0)b}+\frac{1}{2k_{\mathrm{mid}}+1} = O_{\tilde{\beta}_0}(1/b)$. Thus uniformly on $\tilde{\beta}\in[\tilde{\beta}_0,4]$ for all $\alpha\in\{\frac{1}{2},1,2\}$,
+\begin{equation}
+  \label{eq:r1_lim}
+  r_1(\tilde{\beta}\alpha N) = 1 - \frac{1}{\tilde{\beta}} + O_{\tilde{\beta}_0}\!\left(\frac{1}{b}\right),
+  \qquad
+  \Lambda_0(\tilde{\beta}\alpha N) = \frac{2\tilde{\beta}-1}{\tilde{\beta}(\tilde{\beta}-1)} + O_{\tilde{\beta}_0}\!\left(\frac{1}{b}\right).
+\end{equation}
+
+\textbf{Step 2: Regime~A ($1 < w \le b^{1/2}$, where $u:=m/b>0$ and $w:=2u+1$).}
+First handle the finitely many low modes $1\le m\le 4$ by at most four iterations of the exact positive recurrence~\eqref{eq:pos_rec}, $q_m(1-r_{m+1})=\frac{b+2m-1}{\tilde{\beta}b}-p_m(r_m^{-1}-1)$: since $p_m=O(1/b)$, $q_m=1+O(1/b)$, and $r_1=1-\frac{1}{\tilde{\beta}}+O_{\tilde{\beta}_0}(1/b)$ by~\eqref{eq:r1_lim}, induction on $m=1,2,3,4$ immediately yields $r_{m+1} = 1-\frac{1}{\tilde{\beta}}+O_{\tilde{\beta}_0}(1/b) = r^*(w)+O_{\tilde{\beta}_0}(1/b)$ uniformly on $[\tilde{\beta}_0,4]$.
+
+Now consider all modes $m\ge 5$ with $w\le b^{1/2}$ (and $b\ge \max(64,\frac{320}{\min(1,(\tilde{\beta}_0-1)^2)})$). Dividing~\eqref{eq:ibp_quad} by $b$ yields
+\[
+  \tilde{\beta}\,\mu_m^2 + (w - \tilde{\beta})\,\mu_m - (u + \delta_m) = 0,
+  \qquad
+  \delta_m := \frac{\alpha}{b} - \tilde{\beta}\,v_m.
+\]
+By Lemma~\ref{lem:bl_sandwich}(b), $0\le v_m\le \frac{1}{2m+b-2}\le \frac{2}{b w}$, so $|\delta_m|\le \frac{\alpha+2\tilde{\beta}}{b}\le \frac{10}{b}$. Moreover, since $m\ge 5 > 4\ge\tilde{\beta}$ and $v_m\le \frac{1}{b}$, the constant term satisfies $u+\delta_m = \frac{m+\alpha-\beta v_m}{b} \ge \frac{5+\alpha-\tilde{\beta}}{b} > 0$ strictly! Hence the perturbed quadratic has one strictly positive root and one strictly negative root, forcing $\mu_m\in(0,1)$ uniquely onto the $+$ branch:
+\begin{align*}
+  \mu_m &= \frac{(\tilde{\beta}-w) + \sqrt{\Delta + 4\tilde{\beta}\delta_m}}{2\tilde{\beta}},
+  \qquad
+  \mu^*(w) := \frac{(\tilde{\beta}-w) + \sqrt{\Delta}}{2\tilde{\beta}}, \\
+  \Delta &:= (w-\tilde{\beta})^2 + 4\tilde{\beta}u = (w^2-1)+(\tilde{\beta}-1)^2.
+\end{align*}
+Let $\eta_0 := \min(1,\tilde{\beta}_0-1)>0$. For every $w\ge 1$ and $\tilde{\beta}\in[\tilde{\beta}_0,4]$, $\Delta \ge \frac{\eta_0^2}{2}w^2$ (trivially for $w^2\le 2$ from $(\tilde{\beta}-1)^2\ge\eta_0^2$, and for $w^2>2$ from $w^2-1>\frac{w^2}{2}$), so $|4\tilde{\beta}\delta_m|\le \frac{160}{b}\le \frac{1}{2}\Delta$. Rationalizing gives the explicit bound
+\[
+  |\mu_m - \mu^*(w)| = \frac{2|\delta_m|}{\sqrt{\Delta + 4\tilde{\beta}\delta_m} + \sqrt{\Delta}}
+  \;\le\; \frac{20\sqrt{2}}{\eta_0\,b\,w}.
+\]
+Substituting into $r_{m+1} = \frac{w\mu_m - u - \alpha/b}{1+u-\alpha/b}$ and comparing with
+\begin{equation}
+  \label{eq:rm_unif}
+  r^*(w) := \frac{w\,\mu^*(w) - u}{1+u} = \frac{1 - w^2/\tilde{\beta} + \frac{w}{\tilde{\beta}}\sqrt{\Delta}}{w+1}
+\end{equation}
+using $\frac{w}{1+u}=\frac{2u+1}{u+1}\in[1,2]$, $1+u-\frac{\alpha}{b}=\frac{w}{2}+\frac{1}{2}-\frac{\alpha}{b}>\frac{w}{2}$ (so $\frac{\alpha}{b(1+u-\alpha/b)}<\frac{4}{bw}$ and $\frac{w}{1+u-\alpha/b}<2$ for all $b\ge 64$), and $r^*(w)\le\frac{2\tilde{\beta}}{w+1}\le\frac{8}{w}$ gives explicitly
+\[
+  |r_{m+1}-r^*(w)| \le \frac{C_1(\tilde{\beta}_0)}{b\,w},
+  \qquad C_1(\tilde{\beta}_0) := \frac{40\sqrt{2}}{\eta_0} + 40
+\]
+for all $m\ge 5$ with $w\le b^{1/2}$ (and similarly for $1\le m\le 4$ from the four-step recurrence above, raising $C_1$ if needed). Likewise, differentiating~\eqref{eq:rm_unif} directly gives $|(r^*)'(w)|\le \frac{16}{\eta_0 w^2}$ on $[1,\infty)$, so the shift $w\mapsto w-2/b$ yields $|r_m-r^*(w)|\le \frac{C_2(\tilde{\beta}_0)}{b\,w}$ with $C_2(\tilde{\beta}_0):=C_1(\tilde{\beta}_0)+\frac{64}{\eta_0}$. Furthermore, on $w\ge 1$ and $\tilde{\beta}\in[\tilde{\beta}_0,4]$, $\sqrt{\Delta}\le w+3$ gives the smooth exact reciprocal bound
+\[
+  \frac{1}{r^*(w)} = \frac{1}{\tilde{\beta}}\left(w + 1 + \sqrt{\Delta} + \frac{w+1}{\sqrt{\Delta}+(\tilde{\beta}-1)}\right)
+  \;\le\; C_{\mathrm{inv}}(\tilde{\beta}_0)\,w,
+  \qquad C_{\mathrm{inv}}(\tilde{\beta}_0) := \frac{1}{\tilde{\beta}_0}\!\left(6 + \frac{2}{\tilde{\beta}_0-1}\right),
+\]
+ensures $r^*(w)\ge (C_{\mathrm{inv}}w)^{-1}$, whence for $b\ge 2C_2 C_{\mathrm{inv}}$ we also have $r_m,r_{m+1}\ge \frac{1}{2}r^*(w)\ge (2C_{\mathrm{inv}}w)^{-1}$, giving the explicit inversion bound
+\[
+  \left|\frac{1}{r_{m+1}}-\frac{1}{r^*(w)}\right| + \left|\frac{1}{r_m}-\frac{1}{r^*(w)}\right|
+  \;\le\; \frac{4 C_2(\tilde{\beta}_0) C_{\mathrm{inv}}(\tilde{\beta}_0)^2\,w}{b}
+  \;\le\; 4 C_2 C_{\mathrm{inv}}^2\,b^{-1/2}
+\]
+uniformly on $1<w\le b^{1/2}$. Since $G_m=\frac{(w+1)^2}{4w^2}+O(\frac{1}{bw})$, $A_m=\frac{(w-1)^2}{4w^2}+O(\frac{1}{bw})$, and $G_m-A_m=\frac{1}{w}+O(\frac{1}{bw})$, substituting into $\Lambda_m(\beta)=G_m(r_{m+1}^{-1}-r_{m+1})-A_m(r_m^{-1}-r_m)$ yields uniformly on $(m,\tilde{\beta})$ with $1<w\le b^{1/2}$:
+\begin{equation}
+  \label{eq:Lam_regimeA}
+  \Lambda_m(\tilde{\beta}\alpha N)
+  = \frac{1}{w}\left(\frac{1}{r^*(w)} - r^*(w)\right) + O_{\tilde{\beta}_0}\!\left(b^{-1/2}\right).
+\end{equation}
+Subtracting $r^*(w)$ from $r^*(w)^{-1}$ gives the exact rationalized profile
+\begin{align*}
+  E_{\tilde{\beta}}(w)
+  := \frac{1}{w}\left(\frac{1}{r^*(w)}-r^*(w)\right)
+  &= \frac{2}{\tilde{\beta}}\,\frac{(w^2-\tilde{\beta})+\sqrt{\Delta}}{w^2-1} \\
+  &= \frac{2}{\tilde{\beta}}\left(1 + \frac{\sqrt{\Delta}-(\tilde{\beta}-1)}{w^2-1}\right)
+  = \frac{2}{\tilde{\beta}} + \frac{2}{\tilde{\beta}\Big(\sqrt{\Delta}+(\tilde{\beta}-1)\Big)},
+\end{align*}
+using $\Delta-(\tilde{\beta}-1)^2 = w^2-1$ in the final step.
+
+\textbf{Step 3: Regime~B ($w > b^{1/2}$) and passage to $\gamma_{\SRP}(d)$.}
+For $b\ge 64$ and every $m$ with $w=1+2m/b>b^{1/2}\ge 8$, every $\tilde{\beta}\in[\tilde{\beta}_0,4]$ satisfies $D(m) = \frac{w-1/b}{\tilde{\beta}}-\frac{1-2\alpha/b}{w-2/b} \ge \frac{w}{8} > 0$, whence $0 < r_k < \frac{1}{2D(k)} \le \frac{4}{w}$ for all $k\ge m$. Moreover, $\frac{G_m}{p_{m+1}} = \frac{b-\alpha+m}{\alpha+m}\frac{b+m-1}{b+2m-1} \le 2$ (as $w>8$), $A_m<\frac{1}{4}$, $\frac{A_m}{p_m}<\frac{1}{2}$, and $0 < q_k - p_k < \frac{1}{w-2/b} \le \frac{2}{w}$. Itemizing every remainder term in the exact identity~\eqref{eq:Lam_exact_elim}--\eqref{eq:goldstone_id} explicitly (using $w>8\implies \alpha+m>\frac{7}{16}wb$ and $b+2m-1\ge\frac{511}{512}wb$):
+\begin{enumerate}[label=(\roman*),leftmargin=2em,itemsep=1pt]
+  \item the non-leading $\beta^{-1}$ fraction in~\eqref{eq:goldstone_id} is bounded by $\frac{b}{\tilde{\beta}b}\big(\frac{b^2}{(\frac{7}{16}wb)(\frac{511}{512}wb)} + \frac{2b}{\frac{511}{512}wb}\big) \le \frac{7}{w}$;
+  \item the $(p-q)$ terms satisfy $|\frac{G_m}{p_{m+1}}(p_{m+1}-q_{m+1})| + |\frac{A_m}{p_m}(p_m-q_m)| \le (2+\frac{1}{2})\frac{2}{w} = \frac{5}{w}$;
+  \item the $r_k$ terms satisfy $|\frac{G_m}{p_{m+1}}q_{m+1}r_{m+2}| + |\frac{A_m}{p_m}q_m r_{m+1}| + A_m r_m + G_m r_{m+1} \le (2+\frac{1}{2}+\frac{1}{4}+1)\frac{4}{w} = \frac{15}{w}$.
+\end{enumerate}
+Summing (i)--(iii) gives $|\Lambda_m(\tilde{\beta}b) - \frac{2(b-\alpha)}{\tilde{\beta}b}| \le \frac{27}{w}$; separating the finite-$N$ Goldstone shift $\frac{2\alpha}{\tilde{\beta}b}\le\frac{4}{b}\le\frac{1}{2}b^{-1/2}$ yields $|\Lambda_m(\tilde{\beta}b)-\frac{2}{\tilde{\beta}}| \le \frac{4}{b}+\frac{27}{w} \le 28 b^{-1/2}$. Meanwhile, on $w>8$ and $\tilde{\beta}>1$, $\sqrt{\Delta} > \sqrt{w^2-1} > \frac{2}{3}w$, so $|E_{\tilde{\beta}}(w)-\frac{2}{\tilde{\beta}}| < \frac{3}{w} \le 3 b^{-1/2}$. Hence $|\Lambda_m(\tilde{\beta}\alpha N)-E_{\tilde{\beta}}(w)| \le 31 b^{-1/2}$ uniformly for all $w>b^{1/2}$ and $\tilde{\beta}\in[\tilde{\beta}_0,4]$.
+
+Combining~\eqref{eq:r1_lim}, Step~2, and Step~3 proves $\sup_{\tilde{\beta}\in[\tilde{\beta}_0,4]}\sup_{m\ge 0}|\Lambda_m(\tilde{\beta}\alpha N)-E_{\tilde{\beta}}(1+2m/(\alpha N))| = O_{\tilde{\beta}_0}(N^{-1/2})\to 0$. Since $\Delta=(w^2-1)+(\tilde{\beta}-1)^2$ is strictly increasing on $w\ge 1$, $\sup_{w\ge 1}E_{\tilde{\beta}}(w)=E_{\tilde{\beta}}(1)=\frac{2\tilde{\beta}-1}{\tilde{\beta}(\tilde{\beta}-1)}$ is strictly decreasing in $\tilde{\beta}>1$. For any $\tilde{\beta}_0>\gamma_{\SRP}(d):=\frac{1+\sqrt{1+I_d^2}}{1-I_d+\sqrt{1+I_d^2}}$ (with $\tilde{\beta}_0<4$), we have $E_{\tilde{\beta}}(1) \le E_{\tilde{\beta}_0}(1) < \frac{2}{I_d}$ uniformly for all $\tilde{\beta}\in[\tilde{\beta}_0,4]$. Therefore, for all sufficiently large $N$, $\sup_{m\ge 0}\Lambda_m(\beta') < \frac{2(1-1/N)}{I_d}$ holds for every $\beta'\in[\tilde{\beta}_0\alpha N,\,4\alpha N]$, while Theorem~\ref{thm:linearN}(a) covers every $\beta'\ge 4\alpha N$. By Theorem~\ref{thm:srp}(c), $m_Q^2(\beta')>0$ for all $\beta'\ge \tilde{\beta}_0\alpha N$, hence $\beta_c^{\LRO}(\FP,\Z^d)\le \tilde{\beta}_0\alpha N$. Letting $\tilde{\beta}_0\downarrow\gamma_{\SRP}(d)$ establishes~\eqref{eq:gamma_srp}.
+\end{proof}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_spectral_multiplier_goldstone.pdf}
+  \caption{\textbf{Spectral multiplier decay and Brascamp--Lieb sandwich.} (a)~Exact spectral multipliers $\Lambda_m(\beta)$ for 3D $\R P^2$ (Lebwohl--Lasher), $\R P^9$, and $\C P^9$ at their certified couplings, decaying monotonically from $\Lambda_0(\beta)$ to the intrinsic-dimension Goldstone limit $\Lambda_\infty=\dim_{\R}(\FP)/\beta$ far below the ambient FSS ceiling (e.g., $8.20$ for 3D $\R P^9$), bounded above for $m\ge M_{\mathrm{cut}}$ by the strictly decreasing closed-form envelope $U_{\mathrm{mon}}(m)$. (b)~Exact Brascamp--Lieb quadratic sandwich $[r_m^{\mathrm{lo}},r_m^{\mathrm{hi}}]$ (Lemma~\ref{lem:bl_sandwich}) enclosing the true Kummer ratio $r_{m+1}=c_{m+1}/c_m$ on $\C P^{39}$ ($\tilde{\beta}=1.5$) and concentrating uniformly onto $r^*(1+2m/(\alpha N))$.}
+  \label{fig:goldstone}
+\end{figure}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_breaking_n2_barrier.pdf}
+  \caption{\textbf{Breaking the 44-year $\Theta(\alpha N^2)$ FSS / Angelescu--Zagrebnov barrier to linear $O(\alpha N)$ scaling.} (a)~Log-log comparison of classical FSS bounds (dashed, slope $2$) against our certified Spectral-RP upper bounds (solid, slope $1$) on $\Z^3$ across all three division algebras $\R P^{N-1}$, $\C P^{N-1}$, and $\HH P^{N-1}$, reaching $7.65\times$--$7.98\times$ improvement by $N=40$, alongside the explicit non-asymptotic universal bound $4\alpha N$ (Theorem~\ref{thm:linearN}(a)). (b)~Division-algebra-universal collapse of $\beta_{\mathrm{cert}}/(\alpha N)$ onto the exact sharp large-$N$ Spectral-RP constants $\gamma_{\SRP}(3)=1.3130$ and $\gamma_{\SRP}(4)=1.1784$ (Theorem~\ref{thm:linearN}(b)).}
+  \label{fig:n2_barrier}
+\end{figure}
+
+\section{Machine-Checked Zero-Float Exact-$\Q$ and Lean~4.36.0 Verification}
+\label{sec:cert}
+
+\subsection{Zero-Float Exact-$\Q$ Certification Architecture (\texttt{src/verify\_zero\_float.py})}
+Every numerical bound in Table~\ref{tab:benchmarks} is independently verified by a self-auditing, standard-library-only Python verifier (\texttt{src/verify\_zero\_float.py}) that parses its own abstract syntax tree (AST) to forbid all floating-point literals, references to \texttt{float}, and non-stdlib imports. All intermediate computations use exact rational interval arithmetic (\texttt{fractions.Fraction}) with outward rounding:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Exact-$\Q$ Watson integrals $I_3,I_4,I_5$:}
+  For $d=3$, we evaluate Watson's exact elliptic-integral formula~\cite{Watson1939,Joyce1972}
+  \[
+    I_3 = \big(18 + 12\sqrt{2} - 10\sqrt{3} - 7\sqrt{6}\big)\cdot \operatorname{AGM}\!\Big(1,\,\sqrt{1-k_3^2}\Big)^{-2},
+    \qquad k_3 := (2-\sqrt{3})(\sqrt{3}-\sqrt{2}),
+  \]
+  via exact-$\Q$ Newton square roots and AGM iterations, certifying $I_3\in[0.5054620197,\,0.5054620198]$ (width $10^{-10}$). For $d\in\{4,5\}$, since $g(t):=e^{-t}I_0(t)=\frac{1}{\pi}\int_0^\pi e^{-t(1-\cos\theta)}\,d\theta$ is completely monotone, $g(t)^d$ is strictly decreasing and strictly convex on $[0,\infty)$, so the Hermite--Hadamard inequality encloses $\int_0^{30} g(t)^d\,dt$ between midpoint (lower) and trapezoidal (upper) sums on a 4-zone exact-$\Q$ grid ($760$ subintervals) with zero derivative estimates. On $[30,\infty)$, substituting $s=\frac{1-\cos\theta}{2}$ gives $g(t)=\frac{1}{\pi}\int_0^1 e^{-2ts}/\sqrt{s(1-s)}\,ds$; splitting at $s=\frac{1}{2}$ and using the Lean-certified inequality $1+\frac{s}{2}+\frac{3s^2}{8}\le (1-s)^{-1/2} \le 1+\frac{s}{2}+\frac{3s^2}{8}+s^3$ on $[0,\frac{1}{2}]$ (Lean Theorem~6, \texttt{asymptotic\_}\allowbreak\texttt{tail\_}\allowbreak\texttt{polynomial\_}\allowbreak\texttt{positivity}) together with the elementary $e^{-t}$ truncation bounds $\frac{1}{\pi}\int_{1/2}^1 \frac{e^{-2ts}}{\sqrt{s(1-s)}}\,ds \le \frac{1}{2}e^{-t} \le \frac{10^{-8}}{\sqrt{2\pi t}\,t^2}$ and $\frac{1}{\pi}\int_{1/2}^\infty e^{-2ts}s^{-1/2}(1+\frac{s}{2})\,ds \le \frac{10^{-7}}{\sqrt{2\pi t}}$ for $t\ge 30$ yields an exact closed-form polynomial tail enclosure, certifying $I_4\in[0.3098630702,\,0.3098740254]$ and $I_5\in[0.2312576209,\,0.2312696194]$.
+  \item \textbf{Exact-$\Q$ Dobrushin uniqueness lower bounds:}
+  Changing a single neighbor $u_{e_1}\mapsto u'_{e_1}$ changes the single-site Hamiltonian by $\beta(|\langle u_0,u_{e_1}\rangle|^2 - |\langle u_0,u'_{e_1}\rangle|^2)\in[-\beta,\beta]$ (oscillation $\le 2\beta$). By Dobrushin's uniqueness theorem~\cite{Dobrushin1968,Georgii2011} (using the standard total-variation bound $\|\nu_1-\nu_2\|_{\mathrm{TV}}\le\tanh(\operatorname{osc}(\Delta H)/4)$ for conditional Gibbs measures differing by $\Delta H$), the single-site total-variation interdependence coefficient satisfies $\alpha_{\Dob}(\beta)\le\tanh(2\beta/4)=\tanh(\beta/2)$, so uniqueness (absence of long-range order) holds whenever $2d\tanh(\beta/2)<1$, i.e., $\beta < 2\operatorname{artanh}(\frac{1}{2d}) = \log(\frac{2d+1}{2d-1})$. Evaluating the positive-term series $\log(\frac{2d+1}{2d-1}) = 2\sum_{k\ge 0} y^{2k+1}/(2k+1)$ ($y=\frac{1}{2d}$) with exact geometric tail certifies $\beta_c^{\LRO}(\FP,\Z^3)\ge 0.336472$, $\beta_c^{\LRO}(\FP,\Z^4)\ge 0.251314$, and $\beta_c^{\LRO}(\FP,\Z^5)\ge 0.200670$ for all $\alpha,N$.
+  \item \textbf{Exact-$\Q$ full half-line $[\beta_{\mathrm{cert}},\infty)$ certification of all $24$ benchmarks:}
+  For each rational target $\beta\in\Q_{>0}$ and cutoff $M_{\mathrm{cut}}\ge 1$ in \nolinkurl{certificates/projective_certs.json}, we enclose ${}_1F_1(m+\alpha;2m+\alpha N;\beta)$ for $0\le m\le M_{\mathrm{cut}}$ via its strictly positive Taylor series plus exact geometric tail bound (stopping only once the consecutive ratio $q<\frac{1}{2}$ \emph{and} the monotonicity guard $(1-a)b\le (k+1)(k+2a)$ holds for $a<1$), compute outward intervals for $r_m(\beta)$ (directly from unscaled ${}_1F_1\ge 1$ ratios to avoid underflow) and $\Lambda_m(\beta)$, and assert $\Lambda_m^{\mathrm{hi}}(\beta) < S_{\mathrm{target}} := \frac{2(1-1/N)}{I_d^{\mathrm{hi}}}$ for $0\le m < M_{\mathrm{cut}}$ alongside $U_{\mathrm{mon}}(M_{\mathrm{cut}};\alpha,N,\beta) < S_{\mathrm{target}}$. To certify the \emph{entire} half-line $[\beta_{\mathrm{cert}},\infty)$ under the strict all-$\beta'>\beta$ definition of $\beta_c^{\LRO}$, we invoke the exact monotonicity $\frac{d}{d\beta}r_m(\beta)>0$ (Remark~\ref{rem:rm_lt_1}): on any interval $[\beta_L,\beta_R]$, $\Lambda_0(\beta')\le\Lambda_0(\beta_L)$, $\Lambda_m(\beta')\le G_m(r_{m+1}(\beta_L)^{-1}-r_{m+1}(\beta_L))-A_m(r_m(\beta_R)^{-1}-r_m(\beta_R))$ for $1\le m<M$, and for all $m\ge M$ (whenever $D(M;\beta_R)>0$, since $1/\beta'$ and $D(m;\beta')$ are both decreasing in $\beta'$) we have the explicit uniform interval tail envelope
+  \begin{align*}
+    U_{\mathrm{mon}}^{\mathrm{iv}}(M;\beta_L,\beta_R)
+    &:= \frac{2(b-\alpha)}{\beta_L} + \frac{b+1-2\alpha}{\beta_L}\!\left(\frac{(b-\alpha)(b-1)}{(\alpha+M)(b+2M-1)} + \frac{2b-2\alpha-1}{b+2M-1}\right) \\
+    &\qquad + \frac{b-2\alpha}{2(b+2M-2)} + \frac{G_M}{2p_{M+1}D(M+2;\beta_R)} + \frac{1}{4D(M;\beta_R)}.
+  \end{align*}
+  Covering $[\beta_{\mathrm{cert}},\beta_{\mathrm{cap}}]$ with $\beta_{\mathrm{cap}}:=\min(\beta_c^{\FSS,\mathrm{hi}}+10^{-3},\,4\alpha N)$ succeeds in a \emph{single} exact-$\Q$ interval for all $24/24$ benchmarks, while classical FSS (when $\beta_{\mathrm{cap}}=\beta_c^{\FSS,\mathrm{hi}}+10^{-3}$) or Theorem~\ref{thm:linearN}(a) (when $\beta_{\mathrm{cap}}=4\alpha N$) covers $(\beta_{\mathrm{cap}},\infty)$. The entire half-line suite certifies all $24/24$ benchmarks in $4.86\,$s on OVH Limburgo.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{\textbf{Zero-float exact-$\Q$ certified critical-point upper bounds across $24$ benchmark projective spin models $\FP$ ($d\in\{3,4,5\}$, $\F\in\{\R,\C,\HH\}$, $N\in\{3,\dots,40\}$).} Every decimal entry is outwardly rounded from \texttt{results/zero\_float\_report.json} and automatically regression-checked by \texttt{pytest} (\texttt{tests/test\_verify.py}): $\beta_{\mathrm{cert}}$ and ratio $\beta_{\mathrm{cert}}/\beta_c^{\FSS}$ are rounded up; $\beta_c^{\FSS}$ and $S_{\mathrm{target}}=\frac{2(1-1/N)}{I_d^{\mathrm{hi}}}$ are rounded down; $\Lambda_0$ and $U_{\mathrm{mon}}(M_{\mathrm{cut}})$ are rounded up. Exact Dobrushin lower bounds are $0.336472$ ($d=3$), $0.251314$ ($d=4$), and $0.200670$ ($d=5$).}
+\label{tab:benchmarks}
+\small
+\setlength{\tabcolsep}{4.2pt}
+\begin{tabular}{@{}l c r r r r r r r r@{}}
+\toprule
+Model & $d$ & $\beta_{\mathrm{cert}}\in\Q$ & $\beta_{\mathrm{cert}}$ & $\beta_c^{\FSS}\ge$ & Ratio $\le$ & $M_{\mathrm{cut}}$ & $\Lambda_0\le$ & $U_{\mathrm{mon}}(M_{\mathrm{cut}})\le$ & $S_{\mathrm{target}}\ge$ \\
+\midrule
+% BEGIN_CERT_TABLE
+$\R P^{2}$ (LL) & 3 & $4041/2500$ & 1.6164 & 1.8954 & 0.8528 & 1 & 2.637642 & 2.206730 & 2.637850 \\
+$\R P^{3}$ & 3 & $11453/5000$ & 2.2906 & 3.0327 & 0.7553 & 1 & 2.967254 & 2.933871 & 2.967582 \\
+$\R P^{4}$ & 3 & $29873/10000$ & 2.9873 & 4.4227 & 0.6755 & 2 & 3.165155 & 2.480033 & 3.165420 \\
+$\R P^{9}$ & 3 & $32927/5000$ & 6.5854 & 15.1638 & 0.4343 & 3 & 3.560955 & 3.232012 & 3.561098 \\
+$\R P^{19}$ & 3 & $689/50$ & 13.7800 & 55.6008 & 0.2479 & 6 & 3.758060 & 3.504910 & 3.758937 \\
+$\R P^{39}$ & 3 & $27749/1000$ & 27.7490 & 212.2940 & 0.1308 & 12 & 3.857353 & 3.702518 & 3.857856 \\
+\addlinespace[2pt]
+$\C P^{2}$ & 3 & $3209/1250$ & 2.5672 & 3.0327 & 0.8465 & 2 & 2.637699 & 2.455197 & 2.637850 \\
+$\C P^{3}$ & 3 & $3751/1000$ & 3.7510 & 5.0546 & 0.7421 & 3 & 2.967389 & 2.636718 & 2.967582 \\
+$\C P^{4}$ & 3 & $49939/10000$ & 4.9939 & 7.5819 & 0.6587 & 3 & 3.165279 & 3.037558 & 3.165420 \\
+$\C P^{9}$ & 3 & $115727/10000$ & 11.5727 & 27.8004 & 0.4163 & 6 & 3.561016 & 3.409101 & 3.561098 \\
+$\C P^{19}$ & 3 & $3136/125$ & 25.0880 & 106.1470 & 0.2364 & 12 & 3.758431 & 3.644158 & 3.758937 \\
+$\C P^{39}$ & 3 & $5193/100$ & 51.9300 & 414.4788 & 0.1253 & 24 & 3.857557 & 3.801465 & 3.857856 \\
+\addlinespace[2pt]
+$\HH P^{2}$ & 3 & $447/100$ & 4.4700 & 5.3073 & 0.8423 & 4 & 2.637759 & 2.623183 & 2.637850 \\
+$\HH P^{4}$ & 3 & $8997/1000$ & 8.9970 & 13.9002 & 0.6473 & 7 & 3.165371 & 3.011508 & 3.165420 \\
+$\HH P^{9}$ & 3 & $21517/1000$ & 21.5170 & 53.0735 & 0.4055 & 12 & 3.560756 & 3.530661 & 3.561098 \\
+$\HH P^{19}$ & 3 & $23841/500$ & 47.6820 & 207.2394 & 0.2301 & 24 & 3.758632 & 3.730710 & 3.758937 \\
+\addlinespace[2pt]
+$\R P^{2}$ & 4 & $5249/5000$ & 1.0498 & 1.1619 & 0.9035 & 1 & 4.302021 & 3.021474 & 4.302823 \\
+$\R P^{9}$ & 4 & $6207/1250$ & 4.9656 & 9.2958 & 0.5342 & 2 & 5.808712 & 4.726728 & 5.808812 \\
+$\R P^{39}$ & 4 & $11923/500$ & 23.8460 & 130.1424 & 0.1833 & 7 & 6.291556 & 5.829599 & 6.292879 \\
+$\C P^{2}$ & 4 & $16671/10000$ & 1.6671 & 1.8591 & 0.8967 & 2 & 4.302434 & 3.514859 & 4.302823 \\
+$\C P^{9}$ & 4 & $21929/2500$ & 8.7716 & 17.0424 & 0.5147 & 3 & 5.808760 & 5.802360 & 5.808812 \\
+$\HH P^{2}$ & 4 & $28999/10000$ & 2.8999 & 3.2535 & 0.8913 & 3 & 4.302714 & 4.064026 & 4.302823 \\
+\addlinespace[2pt]
+$\R P^{2}$ & 5 & $2007/2500$ & 0.8028 & 0.8672 & 0.9258 & 1 & 5.764660 & 3.794327 & 5.765276 \\
+$\C P^{2}$ & 5 & $12761/10000$ & 1.2761 & 1.3875 & 0.9197 & 1 & 5.764707 & 5.441377 & 5.765276 \\
+% END_CERT_TABLE
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_lebwohl_lasher_and_high_d.pdf}
+  \caption{\textbf{3D Lebwohl--Lasher breakthrough and exact $O(d^{-2})$ high-dimensional FSS breaking.} (a)~Comparison of certified Dobrushin lower bounds, certified Spectral-RP upper bounds, and classical FSS / Angelescu--Zagrebnov bounds on 3D $\R P^2$ (Lebwohl--Lasher), $\C P^2$, and $\HH P^2$; on 3D Lebwohl--Lasher our bound closes $49.9\%$ of the 44-year $\beta_c$ gap ($41.3\%$ in $T_c^*$) to Monte Carlo ($\beta_c^{\mathrm{MC}}\approx 1.3363$, $T_c^*\approx 1.1225$). (b)~Rescaled improvement $d^2(\beta_c^{\FSS}-\beta_c^{\SRP})$ for $d=3,\dots,20$ converging to the exact rational $O(d^{-2})$ limits $\frac{75}{56}$ ($\R P^2$), $\frac{12}{5}$ ($\C P^2$), and $\frac{9}{2}$ ($\R P^3$), contrasting with $O(3)=\C P^1$ ($N=2$) where the $O(d^{-2})$ coefficient vanishes identically.}
+  \label{fig:ll_highd}
+\end{figure}
+
+\subsection{Standalone Pure-\texttt{Init} Lean~4.36.0 Verification}
+To enforce an honest, transparent verification boundary (AIRR level~L1), our standalone zero-import Lean~4.36.0 module \nolinkurl{lean/ProjectiveSpectralRPBounds.lean} compiles cleanly under \texttt{lean -DwarningAsError=true} with zero imports, zero \texttt{sorry}, zero \texttt{native\_decide}, and standard core axioms only (zero axioms on Theorems~9--11). It machine-checks $12$ theorems:
+{\sloppy
+\begin{enumerate}[leftmargin=2em,itemsep=1pt]
+  \item \textbf{Theorems~1--5 (exact algebraic identities of Theorem~\ref{thm:kummer}):} \nolinkurl{jacobi_partition_of_unity}, \nolinkurl{kummer_positive_recurrence_collapse}, \nolinkurl{lambda_elimination_identity}, \nolinkurl{tail_inv_beta_goldstone_decomposition}, and \nolinkurl{high_d_o_d2_fss_breaking_identity};
+  \item \texttt{asymptotic\_tail\_}\allowbreak\texttt{polynomial\_}\allowbreak\texttt{positivity}: the exact degree-7 polynomial inequality $(1+\frac{s}{2}+\frac{3s^2}{8}+s^3)^2(1-s)\ge 1$ on $[0,\frac{1}{2}]$ powering the exact-$\Q$ Watson $I_4,I_5$ tail enclosures;
+  \item \texttt{spectral\_convex\_}\allowbreak\texttt{combination\_ceiling}: the finite-sum convex-combination bound $\sum w_i\Lambda_i\le S\sum w_i$ powering Theorem~\ref{thm:srp}(b);
+  \item \texttt{pochhammer\_half\_}\allowbreak\texttt{comparison} and \texttt{non\_asymptotic\_}\allowbreak\texttt{linear\_N\_margins}: the Pochhammer inequality and all three cleared-integer margins (Cases~1--3, including $\frac{73}{28}\frac{I_3^{\mathrm{hi}}}{2}<\frac{2}{3}$) proving Theorem~\ref{thm:linearN}(a);
+  \item \texttt{all\_24\_benchmarks\_}\allowbreak\texttt{certified} and \texttt{lebwohl\_lasher\_}\allowbreak\texttt{and\_large\_N\_gains}: zero-axiom kernel verification of all $24$ Dobrushin--Spectral-RP--FSS chains linked directly to $(d,\alpha,N)$ and Watson $I_d^{\mathrm{lo}}$, the 3D Lebwohl--Lasher temperature $T_c^*>0.9279$ and $>49.8\%$ $\beta_c$ ($>41.2\%$ $T_c^*$) gap closures, and the $>7.65\times$ / $>7.98\times$ speedups at $N=40$;
+  \item \texttt{high\_d\_tail\_}\allowbreak\texttt{strictly\_below\_}\allowbreak\texttt{zero\_mode}: exact cleared-integer proof that $C_U(1)<(N-1)(b+1)$ for every $N\ge 3$ and $\alpha\in\{\frac{1}{2},1,2\}$, certifying Theorem~\ref{thm:kummer}(d).
+\end{enumerate}}
+The analytical steps (reflection positivity on $\Lambda_L$, Kummer integral representations, Brascamp--Lieb variance inequality, and infinite-dimensional operator convergence) are proved in full in Sections~\ref{sec:srp}--\ref{sec:linearN}, while the numerical Kummer ${}_1F_1$, Watson $I_d$, and full half-line $[\beta_{\mathrm{cert}},\infty)$ enclosures are certified by \nolinkurl{src/verify_zero_float.py} and cross-checked against both Table~\ref{tab:benchmarks} and Lean Theorem~10 by \texttt{pytest} (\texttt{6 passed}).
+
+\section{Physical-Space Structure, Limitations, and Open Problems}
+\label{sec:discussion}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_physical_kernel_phase_transition.pdf}
+  \caption{\textbf{Why Spectral-RP beats pointwise physical-space bounds and large-$N$ physical-space phenomenology.} (a)~Exact physical-space commutator-rotation kernel $C_{\FP}(t;\beta)$ vs.\ overlap $t=|\langle u,v\rangle|^2$ for 3D $\R P^2$, $\R P^9$, and $\C P^9$ compared against the Spectral-RP ceiling $\Lambda_0(\beta)$ (dashed): because $\Lambda_0(\beta)$ suppresses the orthogonal-director peak at $t=0$, Spectral-RP strictly beats even the best linear physical-space envelope. (b)~Numerical illustration of the division-algebra-independent large-$N$ physical-space collapse of $C_{\FP}(t;2\alpha N)$ onto the exact aligned branch $\frac{2}{\tilde{\beta}}+\frac{1}{\tilde{\beta}^2 t}$ above the critical overlap $t_c(\tilde{\beta})=(1-1/\tilde{\beta})^2=0.25$ and onto $\frac{2\tilde{\beta}}{\tilde{\beta}-1}=4$ at $t=0$.}
+  \label{fig:phys_kernel}
+\end{figure}
+
+Figure~\ref{fig:phys_kernel} highlights two structural insights of the Spectral-RP method. First (panel~a), the physical-space kernel $C_{\FP}(t;\beta)$ peaks sharply at orthogonal directors $t=0$ (for 3D $\R P^2$ at $\beta=1.6164$, $C(0)=3.582$ exceeds $\Lambda_0=2.638$ by $36\%$). Applying Theorem~\ref{thm:srp} in harmonic space avoids evaluating $C_{\FP}(0;\beta)$ altogether, yielding a bound strictly sharper than any pointwise envelope on $[0,1]$ while requiring zero DLR moment closures. Second (panel~b), numerically at $\beta=\tilde{\beta}\alpha N$ ($\tilde{\beta}>1$), the physical-space kernel $C_{\FP}(t;\tilde{\beta}\alpha N)$ exhibits a sharp division-algebra-independent large-$N$ collapse onto $\frac{2}{\tilde{\beta}}+\frac{1}{\tilde{\beta}^2 t}$ for $t\ge t_c(\tilde{\beta}):=(1-1/\tilde{\beta})^2$ (the square of the single-bond order parameter $r^*(1)=1-1/\tilde{\beta}$) and saturates at $\frac{2\tilde{\beta}}{\tilde{\beta}-1}$ at $t=0$. We present panel~(b) purely as a numerical observation motivating future steepest-descent analysis; none of our Theorems~\ref{thm:srp}--\ref{thm:cert} depends on it.
+
+Three natural open directions emerge from this work:
+\begin{enumerate}[leftmargin=2em,itemsep=2pt]
+  \item \textbf{Tightening the large-$d$ slope in Theorem~\ref{thm:linearN}(b):} As $N\to\infty$ at fixed $d\ge 3$, Theorem~\ref{thm:linearN}(b) yields $\gamma_{\SRP}(d) = 1+\frac{1}{2d}+O(d^{-2})$ (so $\beta_c^{\LRO}\lesssim \alpha N$ as $d\to\infty$), whereas the exact mean-field first-order threshold scales as $\Theta(\alpha N/d)$~\cite{KunzZumbach1992,BiskupChayes2003}. Bridging the factor of $d$ between $\alpha N$ and $\alpha N/d$ in fixed low dimensions $d=3,4$ requires incorporating multi-bond correlations into the exterior marginal $\Psi$ (beyond the worst-case single-mode ceiling $\sup_m\Lambda_m$).
+  \item \textbf{Higher-rank symmetric spaces and non-Abelian principal chiral models:} Theorem~\ref{thm:srp} extends naturally to higher-rank Grassmannians $\operatorname{Gr}(k,N)$ and (after checking real-basis/conjugation properties for complex representations) to compact Lie groups $U(N),SU(N)$ with heat or Wilson kernels, where the eigenvalues $c_\lambda(\beta)$ are Toeplitz--Bessel determinants indexed by Young diagrams $\lambda$ and $\Lambda_\lambda(\beta)$ involves higher-rank Pieri--Tur\'an ratios.
+  \item \textbf{Sharpening low-temperature / high-temperature enclosures on 3D Lebwohl--Lasher:} While Table~\ref{tab:benchmarks} closes $49.9\%$ of the 44-year $\beta_c$ upper-bound gap ($41.3\%$ in $T_c^*$) on 3D $\R P^2$ ($\beta_c^{\LRO}<1.6164$ vs.\ MC $1.3363$), replacing the elementary Dobrushin lower bound ($0.3365$) with a high-temperature cluster-expansion or self-avoiding-walk bound for tensor interactions remains an attractive challenge.
+\end{enumerate}
+
+\section*{Reproducibility and Data Availability}
+All source code, exact rational certificates, zero-float verification logs, Lean~4.36.0 proofs, figures, and \texttt{pytest} regression tests are publicly archived under the MIT license at \url{https://github.com/lluiseriksson/projective-spectral-rp-ir-bounds} (\texttt{v1.0.0}) and deposited canonically at \url{https://airr.science/papers/ARR-2026-7QXF52VMVG9TN8XC/}. Reproducing the full certification suite requires only standard Python~3 (\nolinkurl{python3 src/verify_zero_float.py} and \texttt{pytest -q}) and Lean~4.36.0 (\texttt{lean -DwarningAsError=true} \nolinkurl{lean/ProjectiveSpectralRPBounds.lean}).
+
+\begin{thebibliography}{99}
+
+\bibitem{AngelescuZagrebnov1982}
+N.~Angelescu and V.~A.~Zagrebnov,
+\emph{A lattice model of liquid crystals with matrix order parameter},
+J.\ Phys.\ A: Math.\ Gen.\ \textbf{15} (1982), L639--L642.
+
+\bibitem{BiskupChayes2003}
+M.~Biskup and L.~Chayes,
+\emph{Rigorous analysis of discontinuous phase transitions via mean-field bounds},
+Commun.\ Math.\ Phys.\ \textbf{238} (2003), 53--93.
+
+\bibitem{BrascampLieb1976}
+H.~J.~Brascamp and E.~H.~Lieb,
+\emph{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation},
+J.\ Funct.\ Anal.\ \textbf{22} (1976), 366--389.
+
+\bibitem{CaraccioloPelissetto1994}
+S.~Caracciolo and A.~Pelissetto,
+\emph{Lattice perturbation theory for $O(N)$-symmetric $\sigma$-models with general nearest-neighbour action. I.~Conventional perturbation theory},
+Nucl.\ Phys.\ B \textbf{420} (1994), 141--183.
+
+\bibitem{Dobrushin1968}
+R.~L.~Dobrushin,
+\emph{The description of a random field by means of conditional probabilities and conditions of its regularity},
+Theory Probab.\ Appl.\ \textbf{13} (1968), 197--224.
+
+\bibitem{Eriksson2026Potts}
+L.~Eriksson,
+\emph{Universal simplex-rotation infrared bounds, non-asymptotic $O(\log q)$ Potts scaling, and machine-checked critical-point enclosures for $d$-dimensional Potts and Ising models},
+AIRR Record \texttt{ARR-2026-0G9FW07FZS93HBET} (2026).
+
+\bibitem{Eriksson2026ON}
+L.~Eriksson,
+\emph{Hilbert-space commutator-rotation infrared bounds, exact Bessel Tur\'an-defect decomposition, and certified breaking of the 1976 Fr\"ohlich--Simon--Spencer barrier for $d$-dimensional $O(N)$ spin models},
+AIRR Record \texttt{ARR-2026-48GFRR3CV681G88B} (2026).
+
+\bibitem{FabbriZannoni1986}
+U.~Fabbri and C.~Zannoni,
+\emph{A Monte Carlo investigation of the Lebwohl--Lasher lattice model in the vicinity of its orientational phase transition},
+Mol.\ Phys.\ \textbf{58} (1986), 763--788.
+
+\bibitem{FSS1976}
+J.~Fr\"ohlich, B.~Simon, and T.~Spencer,
+\emph{Infrared bounds, phase transitions and continuous symmetry breaking},
+Commun.\ Math.\ Phys.\ \textbf{50} (1976), 79--95.
+
+\bibitem{Georgii2011}
+H.-O.~Georgii,
+\emph{Gibbs Measures and Phase Transitions}, 2nd ed.,
+De Gruyter, Berlin (2011).
+
+\bibitem{Joyce1972}
+G.~S.~Joyce,
+\emph{On the simple cubic lattice Green function},
+Phil.\ Trans.\ R.\ Soc.\ Lond.\ A \textbf{273} (1973), 583--610; and J.\ Phys.\ A \textbf{5} (1972), L65--L68.
+
+\bibitem{KunzZumbach1992}
+H.~Kunz and G.~Zumbach,
+\emph{First-order phase transition in the two- and three-dimensional $\R P^{n-1}$ models},
+Phys.\ Rev.\ B \textbf{46} (1992), 662--673.
+
+\bibitem{LebwohlLasher1972}
+P.~A.~Lebwohl and G.~Lasher,
+\emph{Nematic-liquid-crystal order---A Monte Carlo calculation},
+Phys.\ Rev.\ A \textbf{6} (1972), 426--429.
+
+\bibitem{PriezjevPelcovits2001}
+N.~V.~Priezjev and R.~A.~Pelcovits,
+\emph{Cluster Monte Carlo simulations of the nematic-isotropic transition},
+Phys.\ Rev.\ E \textbf{63} (2001), 062702.
+
+\bibitem{Qiu2026}
+Z.~Qiu,
+\emph{Upper and lower bounds for the critical point of the three-dimensional Ising model},
+preprint (2026).
+
+\bibitem{Watson1939}
+G.~N.~Watson,
+\emph{Three triple integrals},
+Q.\ J.\ Math.\ \textbf{10} (1939), 266--276.
+
+\end{thebibliography}
+
+\end{document}
